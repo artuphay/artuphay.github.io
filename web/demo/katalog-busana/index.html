@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandang Embun Katalog</title>
+<meta name="claude:search" content="Contoh website katalog produk untuk usaha fiktif busana muslim. Pengunjung mencari, memfilter kategori, mengurutkan harga, membuka detail produk, memilih ukuran dan warna, lalu memesan lewat WhatsApp tanpa keranjang atau pembayaran online. Ada catatan tulisan tangan pemilik toko di label produk. Tampilan seperti lookbook butik dengan warna zaitun dan merah muda pudar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday shopping: calm boutique, clear prices, fast to order
+   IDEA a printed lookbook with swing tags on each garment
+   PICTURE a rail of garments in this season's colours across the full width, then the product grid itself
+   COLOUR white ground, olive #4f5d2f dominant, dusty rose #e7b8b5 support, clay #b5523b accent for prices and actions
+   TYPE Marcellus + DM Sans
+   LAYOUT laptop: title row, rail band, sticky filter bar, 4-column grid; phone: 2-column grid, filters scroll sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14160f);--ink:light-dark(#1f2318,#eff0e8);--ol:#4f5d2f;--rose:#e7b8b5;--clay:light-dark(#a8472f,#f08a6e);--soft:light-dark(#f6f4ee,#1c1f15);--line:light-dark(#e3e0d5,#30352a);--card:light-dark(#faf8f3,#1b1e15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:inherit}
+.demo{background:var(--rose);color:#1f2318;text-align:center;font-size:14px;font-weight:700;padding:8px 16px}
+.pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{padding-top:18px;padding-bottom:18px}
+header .wrap{display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap}
+.logo{font-family:Marcellus,serif;font-size:26px;text-decoration:none;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;font:inherit;font-weight:700;border:1.5px solid transparent;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--ol);color:#fff}
+.btn.pri:hover{background:#3e4a23}
+.btn.out{border-color:currentColor;background:transparent;color:inherit}
+:is(.btn,.chip,input,select,.prod):focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.hero{background:var(--ol);color:#f3f1e8;padding-top:clamp(28px,4vw,52px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}
+.hero h1{font-size:clamp(34px,5vw,56px)}
+.hero p{margin:12px 0 0;max-width:36em;font-size:18px}
+.hero .meta{font-size:15px;text-align:right}
+.hero .meta b{display:block;font-size:22px;font-family:Marcellus,serif;font-weight:400}
+.rail{height:clamp(170px,22vw,250px);margin-top:24px;position:relative}
+.rail svg{position:absolute;inset:0;width:100%;height:100%}
+.bar{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding-top:12px;padding-bottom:12px}
+.bar .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px) auto;gap:10px 14px;align-items:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid light-dark(#bdb9aa,#4a5040);background:var(--bg);color:var(--ink);width:100%}
+.main{padding-top:24px;padding-bottom:56px}
+.count{font-size:15px;opacity:.8;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:22px 18px}
+.prod{display:flex;flex-direction:column;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;border-radius:14px}
+.pic{background:var(--card);border-radius:14px;aspect-ratio:4/5;position:relative;overflow:hidden;border:1px solid var(--line)}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.badge{position:absolute;top:10px;left:10px;background:var(--clay);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.prod h3{font-family:"DM Sans",sans-serif;font-weight:600;font-size:16px;margin:10px 0 2px;line-height:1.3}
+.price{color:var(--clay);font-weight:700;white-space:nowrap}
+.price s{color:var(--ink);opacity:.5;font-weight:400;margin-left:6px}
+.dots{display:flex;gap:5px;margin-top:6px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1px solid #0002}
+.empty{padding:40px;text-align:center;background:var(--soft);border-radius:14px}
+.how{background:var(--soft)}
+.how .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;padding-block:clamp(28px,4vw,56px)}
+.how h2{font-size:clamp(26px,3vw,34px);grid-column:1/-1}
+.how p{margin:6px 0 0}
+.how b{font-family:Marcellus,serif;font-weight:400;font-size:20px}
+dialog{border:0;border-radius:18px;padding:0;width:min(860px,94vw);max-height:92vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dlg .pic{border-radius:0;border:0;aspect-ratio:auto;min-height:320px}
+.dlg .info{padding:24px;display:grid;gap:12px;align-content:start}
+.dlg h2{font-size:28px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{min-width:46px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:0 12px}
+.opt[aria-pressed=true]{border:2px solid var(--ol);background:color-mix(in srgb,var(--ol) 14%,var(--bg))}
+.qty{display:flex;align-items:center;gap:8px}
+.qty input{width:80px;text-align:center}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.lbl{font-size:14px;font-weight:700}
+.hand{font-family:Caveat,"Comic Sans MS",cursive;font-weight:600;font-size:22px;line-height:1.2}
+.hn{color:var(--rose);margin:10px 0 0;transform:rotate(-2deg);transform-origin:left}
+.tagnote{position:absolute;right:8px;bottom:10px;max-width:70%;background:#fffdf3;color:#3a3020;font-size:18px;padding:4px 10px 4px 16px;border-radius:3px 10px 10px 3px;transform:rotate(-4deg);box-shadow:1px 2px 0 #0002;text-align:left}
+.tagnote::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--card);border:1px solid #0003}
+.nisa{color:var(--clay);margin:0}
+.small{font-size:14px;opacity:.75;margin:0}
+footer{background:#1f2318;color:#e5e3d8;font-size:15px;padding-block:32px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between}
+footer small{display:block;opacity:.7}
+@media(max-width:760px){.bar .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chips{grid-column:1/-1}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .meta{text-align:left}.dlg{grid-template-columns:minmax(0,1fr)}.dlg .pic{min-height:260px}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}}
+</style>
+</head>
+<body>
+<div class="demo">Contoh website (Katalog Produk) oleh artuphay. Nama toko, produk, harga, dan kontak fiktif.</div>
+<header class="pad"><div class="wrap">
+<a class="logo" href="#">Sandang Embun</a>
+<a class="btn out" id="waTop" href="#" target="_blank" rel="noopener">Tanya admin via WA</a>
+</div></header>
+
+<section class="hero pad"><div class="wrap">
+<div>
+<h1>Baju yang enak dipakai dari subuh sampai pulang kantor</h1>
+<p>Hai, aku Nisa. Semua model di sini dijahit di konveksi kecil keluargaku di Tambora, dan aku coba pakai sendiri dulu seharian sebelum dijual. Pilih yang kamu suka, pesannya langsung chat aku di WhatsApp.</p>
+<p class="hand hn">restock tiap Kamis jam 7 malam ya!</p>
+</div>
+<div class="meta"><b>Kirim ke seluruh Indonesia</b>Mau buat reseller? Grosir mulai 6 pcs per model</div>
+</div>
+<div class="rail" aria-hidden="true" id="rail"></div>
+</section>
+
+<div class="bar pad"><div class="wrap">
+<div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+<input id="q" type="search" placeholder="Cari produk, misal gamis" aria-label="Cari produk">
+<select id="sort" aria-label="Urutkan"><option value="new">Terbaru</option><option value="lo">Harga terendah</option><option value="hi">Harga tertinggi</option></select>
+</div></div>
+
+<main class="main pad"><div class="wrap">
+<p class="count" id="count"></p>
+<div class="grid" id="grid"></div>
+</div></main>
+
+<section class="how pad"><div class="wrap">
+<h2>Cara pesan, gampang kok</h2>
+<div><b>Pilih produk</b><p>Ketuk bajunya untuk lihat detail, ukuran, dan warna yang tersedia.</p></div>
+<div><b>Chat aku di WhatsApp</b><p>Tombol pesan sudah menuliskan produk, ukuran, warna, dan jumlahnya. Kamu tinggal kirim.</p></div>
+<div><b>Transfer, lalu kami kemas</b><p>Aku kirim total plus ongkir. Transfer sebelum jam 2 siang, paketnya berangkat hari itu juga, dibungkus pakai kertas, bukan plastik.</p></div>
+</div></section>
+
+<footer class="pad"><div class="wrap">
+<div><b>Sandang Embun</b><small>Toko fiktif untuk contoh portofolio.</small><span class="hand" style="display:block;margin-top:6px">makasih udah mampir, Nisa</span></div>
+<div>WhatsApp 0812-0000-0000 (nomor contoh)<small>Senin–Sabtu, 09.00–17.00</small></div>
+<div>Website dibuat oleh artuphay<small>Paket Katalog Produk</small></div>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dName"><div class="dlg" style="position:relative">
+<div class="pic" id="dPic"></div>
+<div class="info">
+<h2 id="dName"></h2>
+<div class="price" id="dPrice" style="font-size:22px"></div>
+<p id="dDesc" style="margin:0"></p>
+<p class="hand nisa" id="dNote"></p>
+<div><div class="lbl">Ukuran</div><div class="opts" id="dSize"></div></div>
+<div><div class="lbl">Warna: <span id="dColName"></span></div><div class="opts" id="dCol"></div></div>
+<div class="qty"><label class="lbl" for="dQty">Jumlah</label><input id="dQty" type="number" min="1" value="1"></div>
+<a class="btn pri" id="dWa" href="#" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+<p class="small">Bingung ukuran? Kirim tinggi dan berat badanmu, nanti aku bantu pilihkan.</p>
+</div>
+<button class="x" id="dX" type="button" aria-label="Tutup">×</button>
+</div></dialog>
+
+<script>
+{
+const rp=n=>"Rp "+n.toLocaleString("id-ID");
+const C={Zaitun:"#6b7a3e",Mawar:"#d99a96",Krem:"#e8dcc2",Hitam:"#2a2a2a",Navy:"#2c3a5a",Terakota:"#b5523b",Sage:"#9fb08a",Mocca:"#8a6a52",Abu:"#9a9a96",Putih:"#f4f2ec",Lilac:"#b8a6c8",Biru:"#6f93b8"};
+// [nama, kategori, harga, harga coret, bentuk, warna[], ukuran[], deskripsi, label]
+const P=[
+["Gamis Ayla polos","Gamis",189000,0,"gamis",["Zaitun","Mawar","Hitam"],["S","M","L","XL"],"Bahan jersey premium, jatuh dan tidak menerawang. Kancing depan, ramah menyusui.","Terlaris","aku pakai yang zaitun tiap Jumat"],
+["Gamis Naura plisket","Gamis",229000,259000,"gamis",["Mocca","Navy","Sage"],["M","L","XL"],"Rok plisket, tangan karet, bahan ceruti babydoll dengan furing.","Diskon","stok tinggal sedikit"],
+["Gamis Kirana motif","Gamis",215000,0,"gamis",["Terakota","Krem"],["S","M","L","XL","XXL"],"Motif bunga kecil, bahan rayon twill adem.",""],
+["Gamis anak Hana","Gamis",119000,0,"gamis",["Mawar","Lilac","Biru"],["4","6","8","10"],"Untuk usia 4 sampai 10 tahun, bahan katun rayon lembut.","Baru","anakku 6 tahun pakai ukuran 8, biar awet"],
+["Tunik Salsa linen","Tunik",145000,0,"tunik",["Sage","Krem","Putih"],["S","M","L","XL"],"Linen rami, saku samping, panjang selutut.","Baru","adem banget buat KRL"],
+["Tunik Dara kancing","Tunik",129000,149000,"tunik",["Navy","Terakota","Hitam"],["M","L","XL"],"Kancing depan penuh, bahan katun toyobo.","Diskon"],
+["Tunik Mira bordir","Tunik",165000,0,"tunik",["Putih","Mawar"],["S","M","L"],"Bordir kecil di dada, bahan katun paris.",""],
+["Pashmina Embun","Hijab",49000,0,"hijab",["Mawar","Sage","Mocca","Hitam","Krem"],["175×75 cm"],"Bahan kaos rayon, tidak licin, mudah dibentuk.","Terlaris","nggak perlu banyak jarum"],
+["Segi empat voal","Hijab",39000,0,"hijab",["Krem","Lilac","Biru","Abu"],["115×115 cm"],"Voal halus, tegak di dahi, tepi jahit tepi.",""],
+["Bergo instan Laila","Hijab",45000,55000,"hijab",["Hitam","Navy","Mocca"],["All size"],"Instan berpet, bahan jersey, menutup dada.","Diskon"],
+["Koko Fatih katun","Koko",159000,0,"koko",["Putih","Sage","Navy"],["M","L","XL","XXL"],"Kerah shanghai, bordir halus, bahan katun toyobo.","Baru","laris buat seragam pengajian"],
+["Koko Raka lengan pendek","Koko",139000,0,"koko",["Abu","Krem","Hitam"],["M","L","XL"],"Potongan regular, bahan katun linen.",""],
+["Koko anak Zidan","Koko",99000,0,"koko",["Putih","Biru","Sage"],["4","6","8","10"],"Untuk usia 4 sampai 10 tahun, set dengan peci.","","pecinya bisa dilipat, nggak gampang penyok"],
+["Mukena Sakinah","Mukena",249000,0,"gamis",["Putih","Mawar","Sage"],["All size"],"Katun rayon adem, dengan tas serut.",""],
+["Mukena traveling Rinjani","Mukena",179000,199000,"gamis",["Abu","Navy","Lilac"],["All size"],"Parasut ringan, muat di tas kecil.","Diskon","muat di tas kecil, beneran"],
+["Inner ciput rajut","Hijab",19000,0,"hijab",["Hitam","Krem","Putih","Mocca"],["All size"],"Ciput rajut anti pusing, tidak gerah.",""]];
+const shape=(t,c)=>{const s={
+gamis:`<path d="M80 40 q20 -10 40 0 l30 20 l-10 30 l-14 -8 l24 150 h-140 l24 -150 l-14 8 l-10 -30 z"/>`,
+tunik:`<path d="M80 44 q20 -10 40 0 l34 22 l-12 34 l-16 -10 v90 h-92 v-90 l-16 10 l-12 -34 z"/>`,
+hijab:`<path d="M100 36 a42 46 0 0 1 42 46 q0 30 30 70 q-70 40 -144 0 q30 -40 30 -70 a42 46 0 0 1 42 -46z"/><ellipse cx="100" cy="86" rx="22" ry="28" fill="#f1d9c4" fill-opacity="1"/>`,
+koko:`<path d="M78 44 h44 l32 20 l-10 40 l-16 -8 v84 h-88 v-84 l-16 8 l-10 -40 z"/><path d="M100 44 v80" stroke="#0003" stroke-width="3" fill="none"/>`}[t];
+return `<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid meet"><line x1="40" y1="22" x2="160" y2="22" stroke="#8a826e" stroke-width="3"/><path d="M100 22 q0 10 -6 14 M100 22 q0 10 6 14" stroke="#8a826e" stroke-width="2" fill="none"/><g fill="${c}" stroke="#0002" stroke-width="1.5">${s}</g><path d="M60 90 q40 12 80 0" stroke="#fff3" stroke-width="6" fill="none"/><ellipse cx="100" cy="236" rx="62" ry="6" fill="#0001"/></svg>`};
+// rail
+{const r=document.getElementById("rail");const items=["gamis","tunik","koko","gamis","hijab","tunik","gamis","koko","hijab","gamis"];const cols=["Mawar","Krem","Putih","Terakota","Sage","Mocca","Lilac","Navy","Mawar","Krem"];
+const draw=()=>{const W=r.clientWidth,H=r.clientHeight,n=Math.max(4,Math.round(W/120)),w=W/n;let g=`<svg viewBox="0 0 ${W} ${H}"><rect x="0" y="10" width="${W}" height="6" fill="#2e361a"/>`;for(let i=0;i<n;i++){const t=items[i%items.length],c=C[cols[i%cols.length]];g+=`<svg x="${i*w+4}" y="8" width="${w-8}" height="${H-4}" viewBox="0 0 200 250" preserveAspectRatio="xMidYMin meet">${shape(t,c).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg>`}r.innerHTML=g+"</svg>"};const ro=new ResizeObserver(draw);ro.observe(r)}
+const cats=["Semua",...new Set(P.map(p=>p[1]))];let cat="Semua";
+const chips=document.getElementById("chips"),grid=document.getElementById("grid"),q=document.getElementById("q"),sort=document.getElementById("sort"),count=document.getElementById("count");
+const renderChips=()=>chips.innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===cat}">${c}</button>`).join("");
+const render=()=>{const k=q.value.trim().toLowerCase();let list=P.map((p,i)=>({p,i})).filter(({p})=>(cat==="Semua"||p[1]===cat)&&(!k||(p[0]+" "+p[1]).toLowerCase().includes(k)));
+if(sort.value==="lo")list.sort((a,b)=>a.p[2]-b.p[2]);if(sort.value==="hi")list.sort((a,b)=>b.p[2]-a.p[2]);
+count.textContent=`${list.length} produk${cat!=="Semua"?" di "+cat:""}`;
+grid.innerHTML=list.length?list.map(({p,i})=>`<button class="prod" type="button" data-i="${i}"><div class="pic">${shape(p[4],C[p[5][0]])}${p[8]?`<span class="badge">${p[8]}</span>`:""}${p[9]?`<span class="tagnote hand">${p[9]}</span>`:""}</div><h3>${p[0]}</h3><span class="price">${rp(p[2])}${p[3]?`<s>${rp(p[3])}</s>`:""}</span><span class="dots">${p[5].map(c=>`<i style="background:${C[c]}" title="${c}"></i>`).join("")}</span></button>`).join(""):`<div class="empty" style="grid-column:1/-1">Produk tidak ditemukan. Coba kata lain atau pilih kategori Semua.</div>`};
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.textContent;renderChips();render()}});
+q.addEventListener("input",render);sort.addEventListener("change",render);
+renderChips();render();
+const dlg=document.getElementById("dlg"),$=id=>document.getElementById(id);let cur=null,sz="",cl="";
+const upd=()=>{const p=cur;$("dPic").innerHTML=shape(p[4],C[cl]);$("dColName").textContent=cl;
+$("dSize").innerHTML=p[6].map(s=>`<button class="opt" type="button" aria-pressed="${s===sz}">${s}</button>`).join("");
+$("dCol").innerHTML=p[5].map(c=>`<button class="opt" type="button" aria-pressed="${c===cl}" data-c="${c}" aria-label="${c}"><i style="display:block;width:22px;height:22px;border-radius:50%;background:${C[c]};border:1px solid #0003"></i></button>`).join("");
+const n=Math.max(1,parseInt($("dQty").value)||1);
+$("dWa").href="https://wa.me/?text="+encodeURIComponent(`Halo Sandang Embun, saya mau pesan:\n${p[0]}\nUkuran: ${sz}\nWarna: ${cl}\nJumlah: ${n} pcs\nHarga: ${rp(p[2])} x ${n} = ${rp(p[2]*n)}\nMohon info ongkirnya.`)};
+grid.addEventListener("click",e=>{const b=e.target.closest(".prod");if(!b)return;cur=P[+b.dataset.i];sz=cur[6][Math.min(1,cur[6].length-1)];cl=cur[5][0];$("dQty").value=1;
+$("dName").textContent=cur[0];$("dPrice").innerHTML=rp(cur[2])+(cur[3]?`<s>${rp(cur[3])}</s>`:"");$("dDesc").textContent=cur[7];$("dNote").textContent=cur[9]?"Catatan Nisa: "+cur[9]:{Gamis:"Catatan Nisa: aku tinggi 158 cm, pakai ukuran M pas.",Tunik:"Catatan Nisa: enak dipadu celana kulot atau rok plisket.",Hijab:"Catatan Nisa: warna di layar bisa beda sedikit, tanya dulu kalau ragu.",Koko:"Catatan Nisa: suamiku 170 cm, pakai L.",Mukena:"Catatan Nisa: bisa request bordir nama, tambah 15 ribu."}[cur[1]]||"";upd();dlg.showModal()});
+$("dSize").addEventListener("click",e=>{const b=e.target.closest("button");if(b){sz=b.textContent;upd()}});
+$("dCol").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cl=b.dataset.c;upd()}});
+$("dQty").addEventListener("input",upd);
+$("dX").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+$("waTop").href="https://wa.me/?text="+encodeURIComponent("Halo admin Sandang Embun, saya mau tanya produk.");
+}
+</script>
+</body>
+</html>
