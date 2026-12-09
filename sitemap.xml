@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://artuphay.github.io/</loc>
-    <lastmod>2026-12-08</lastmod>
-  </url>
-  <url>
-    <loc>https://artuphay.github.io/portofolio/</loc>
-    <lastmod>2026-12-08</lastmod>
-  </url>
+  <url><loc>https://artuphay.github.io/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://artuphay.github.io/layanan/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://artuphay.github.io/layanan/landing-page/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://artuphay.github.io/layanan/company-profile/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://artuphay.github.io/layanan/katalog-produk/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://artuphay.github.io/blog/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://artuphay.github.io/blog/biaya-website-umkm-jakarta/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://artuphay.github.io/portofolio/</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>
