@@ -153,7 +153,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 .review{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:10px;margin:0}
 .review .stars{color:#f5a623;letter-spacing:2px}
 .review figcaption{color:var(--soft);font-size:15px}
-.gbtn{background:#fff;color:#2f3133;border-color:var(--line)}
+.gbtn{background:#fff;color:#2f3133;border-color:#d6e6e8}
 .gbtn:hover{border-color:var(--teal)}
 .gbtn svg{width:20px;height:20px}
 .mapbox{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:34px;align-items:stretch}
@@ -360,12 +360,9 @@ footer .logo img{width:150px}
   </svg>
 </div></section>
 
-<section class="band" id="ulasan"><div class="wrap">
-  <div class="head"><h2>Ulasan klien</h2><p id="ulasanIntro">Pernah bekerja sama dengan kami? Ceritakan pengalaman Anda di Google. Ulasan Anda membantu pemilik usaha lain memilih dengan yakin.</p></div>
-  <div class="grid reviews" id="reviews" hidden></div>
-  <div class="row" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
-    <a class="btn gbtn" href="https://g.page/r/CfMKgjaKTqtCEAI/review" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8Z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7H2.1a11 11 0 0 0 0 9.9l3.7-2.7Z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4Z"/></svg>Beri ulasan Google</a>
-  </div>
+<section class="band" id="ulasan" hidden><div class="wrap">
+  <div class="head"><h2>Ulasan klien</h2><p>Pendapat pemilik usaha yang sudah bekerja sama dengan kami.</p></div>
+  <div class="grid reviews" id="reviews"></div>
 </div></section>
 
 <section class="band alt" id="tanya"><div class="wrap">
@@ -394,6 +391,7 @@ footer .logo img{width:150px}
     <div>Alamat: Jl. Gedung Kesenian No.3, Pasar Baru, Sawah Besar, Jakarta Pusat 10710</div>
     <div>Area: Jakarta Barat dan Jakarta Pusat</div>
     <div>Jam balas: Senin–Sabtu, 08.00–20.00 WIB</div>
+    <a class="btn gbtn" href="https://g.page/r/CfMKgjaKTqtCEAI/review" target="_blank" rel="noopener" style="justify-self:start;margin-top:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8Z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7H2.1a11 11 0 0 0 0 9.9l3.7-2.7Z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4Z"/></svg>Beri ulasan Google</a>
   </div>
 </div>
 <div class="wrap mapbox">
@@ -404,7 +402,7 @@ footer .logo img{width:150px}
     <p><b>Jakarta Pusat:</b> Sawah Besar, Gambir, Tanah Abang, Menteng, Senen, Kemayoran</p>
     <p><b>Jakarta Barat:</b> Taman Sari, Tambora, Grogol Petamburan, Palmerah, Kebon Jeruk, Cengkareng</p>
     <p>Wilayah lain dilayani lewat chat dan panggilan video.</p>
-    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Artuphay%20Dev%20Jl.%20Gedung%20Kesenian%20No.3%20Jakarta%20Pusat" target="_blank" rel="noopener">Buka di Google Maps &rarr;</a> · <a href="https://g.page/r/CfMKgjaKTqtCEAI/review" target="_blank" rel="noopener">Beri ulasan</a></p>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Artuphay%20Dev%20Jl.%20Gedung%20Kesenian%20No.3%20Jakarta%20Pusat" target="_blank" rel="noopener">Buka di Google Maps &rarr;</a></p>
   </div>
 </div></section>
 
@@ -442,8 +440,7 @@ footer .logo img{width:150px}
     const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     const box = document.getElementById("reviews");
     box.innerHTML = testimoni.map(t => `<figure class="review"><div class="stars" aria-label="${t.bintang} dari 5 bintang">${"★".repeat(t.bintang)}</div><blockquote style="margin:0">${esc(t.teks)}</blockquote><figcaption><b>${esc(t.nama)}</b>, ${esc(t.usaha)}</figcaption></figure>`).join("");
-    box.hidden = false;
-    document.getElementById("ulasanIntro").textContent = "Pendapat pemilik usaha yang sudah bekerja sama dengan kami. Sudah jadi klien? Tambahkan ulasan Anda di Google.";
+    document.getElementById("ulasan").hidden = false;
   }
   for (const a of document.querySelectorAll(".js-wa")) { a.href = waLink(a.dataset.msg); a.target = "_blank"; a.rel = "noopener"; }
 }
