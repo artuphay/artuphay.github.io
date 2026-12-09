@@ -72,6 +72,9 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .hero{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center;background:var(--asp);color:#fff;border-radius:16px;padding:clamp(22px,4vw,48px);margin-bottom:18px}
 .hero p{color:#c9ccd1;font-size:18px}
 .hero svg{width:100%;height:auto;display:block}
+.flow{min-width:760px}.flow .m rect{fill:var(--card);stroke:var(--or);stroke-width:2.5}.flow .s rect{fill:var(--soft);stroke:var(--mute);stroke-width:1.5;stroke-dasharray:6 4}.flow text{fill:var(--ink);font-family:Barlow,sans-serif;font-size:15px}.flow .t{font:700 20px "Barlow Condensed",sans-serif}.flow .sm{fill:var(--mute);font-size:13px}.flow .ln{fill:none;stroke:var(--mute);stroke-width:2}.flow .lb{fill:var(--mute);font-size:13px}.flow .no{fill:var(--or)}.flow .nt{fill:#1d2127;font:700 14px Barlow,sans-serif}.flow a:hover rect{fill:var(--or2)}.flow .in{stroke:var(--gr)}.flow .out{stroke:var(--rd)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:8px}.legend i{display:inline-block;width:26px;height:14px;border-radius:4px;vertical-align:middle;margin-right:6px}
+ol.steps{padding-left:1.3em}ol.steps li{margin-bottom:8px}
 @media (prefers-reduced-motion:no-preference){.wheel{animation:spin 1.2s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes spin{to{transform:rotate(360deg)}}.road{animation:mv 1s linear infinite}@keyframes mv{to{transform:translateX(-60px)}}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}.card{padding:16px}}
 </style>
@@ -97,7 +100,7 @@ const RATE0={CDE:{kap:2,km:6500,min:600000,kml:8,tol:900},CDD:{kap:5,km:8500,min
 const KOUT=['Uang jalan','Gaji sopir','Servis & sparepart','Kantor & listrik','Lain-lain'];
 const KIN=['Pembayaran invoice','Pendapatan lain'];
 const ST=['Dijadwalkan','Jalan','Selesai','Batal'];
-const VIEWS=[['profil','Website'],['beranda','Beranda'],['armada','Armada'],['tarif','Jarak & tarif'],['order','Order & resi'],['invoice','Invoice'],['kas','Kas'],['harian','Laporan harian'],['labarugi','Laba rugi']];
+const VIEWS=[['profil','Website'],['alur','Cara kerja'],['beranda','Beranda'],['armada','Armada'],['tarif','Jarak & tarif'],['order','Order & resi'],['invoice','Invoice'],['kas','Kas'],['harian','Laporan harian'],['labarugi','Laba rugi']];
 
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -235,6 +238,27 @@ V.profil=()=>{
   <div class="two"><div class="card"><h2>Armada kami</h2><table><thead><tr><th>Jenis</th><th>Kapasitas</th><th class="n">Unit</th></tr></thead><tbody>${JENIS.map(j=>`<tr><td><b>${j}</b></td><td>sampai ${S.rates[j].kap} ton</td><td class="n">${cnt(j)}</td></tr>`).join('')}</tbody></table></div>
   <div class="card" id="ongkir"><h2>Cek perkiraan ongkos</h2>${calcForm('pc',c)}<p style="margin:10px 0 0">Perkiraan ${esc(c.a)} → ${esc(c.b)}, ${x.km} km:</p><div class="big">${rp(x.harga)}</div><p class="note">Harga final dikonfirmasi admin setelah cek muatan dan alamat.</p></div></div>
   <div class="card" id="kontak"><h2>Hubungi kami</h2><p>Kontak dan alamat perusahaan diisi dengan data asli saat website jadi: nomor WhatsApp, email, alamat pool, dan jam operasional.</p><p class="note">Ini halaman website publik. Menu lain di atas adalah sistem internal yang hanya bisa dibuka admin setelah login di versi final.</p></div>`;
+};
+
+V.alur=()=>{
+  const W=180,H=72;
+  const N={web:[20,40,'Website','Pelanggan cek ongkos',1,'profil'],tarif:[270,40,'Jarak & tarif','Admin hitung harga',2,'tarif'],armada:[520,40,'Armada','Cari truk kosong',3,'armada'],order:[770,40,'Order & resi','Order dibuat, resi dicetak',4,'order'],jalan:[770,215,'Truk jalan','Status: Jalan → Selesai',5,''],inv:[520,215,'Invoice','Tagih order yang selesai',6,'invoice'],bayar:[270,215,'Mitra bayar','Klik Tandai lunas',7,''],biaya:[20,390,'Biaya lain','Gaji, servis, kantor',8,'kas'],kas:[520,390,'Kas','Semua uang masuk & keluar',9,'kas'],harian:[395,565,'Laporan harian','Ringkasan per hari',10,'harian'],lr:[645,565,'Laba rugi','Per bulan dan per truk',11,'labarugi']};
+  const box=([x,y,t,d,n,h])=>{const g=`<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="10"/><circle class="no" cx="${x+4}" cy="${y+4}" r="14"/><text class="nt" x="${x+4}" y="${y+9}" text-anchor="middle">${n}</text><text class="t" x="${x+W/2}" y="${y+31}" text-anchor="middle">${t}</text><text class="sm" x="${x+W/2}" y="${y+53}" text-anchor="middle">${d}</text>`;return h&&n!==8?`<a href="#${h}" class="m"><title>Buka menu ${t}</title>${g}</a>`:`<g class="${n===8?'m':'s'}">${g}</g>`};
+  const L=(d,c,lb,lx,ly,anc)=>`<path class="ln ${c||''}" d="${d}" marker-end="url(#ah)"/>${lb?`<text class="lb" x="${lx}" y="${ly}" text-anchor="${anc||'middle'}">${lb}</text>`:''}`;
+  const svg=`<svg class="flow" viewBox="0 0 1000 660" role="img" aria-label="Diagram alur kerja dari website sampai laporan laba rugi"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" style="color:var(--mute)"/></marker></defs>
+  ${L('M200 76H266')}${L('M450 76H516')}${L('M700 76H766')}
+  ${L('M860 112V211','','resi ikut truk',870,168,'start')}
+  ${L('M770 251H704','','selesai',737,240)}
+  ${L('M520 251H454','','dikirim',487,240)}
+  ${L('M360 287V410H516','in','uang masuk',370,360,'start')}
+  ${L('M860 287V426H704','out','uang jalan otomatis',870,370,'start')}
+  ${L('M200 446H516','out','uang keluar',300,470)}
+  ${L('M610 462V520H485V561')}${L('M610 520H735V561')}
+  ${Object.values(N).map(box).join('')}</svg>`;
+  return `<h1>Cara kerja sistem: dari pesanan sampai laba rugi</h1><p class="note">Ikuti nomor 1 sampai 11. Kotak oranye adalah menu yang bisa diklik. Kotak putus-putus adalah kejadian di lapangan, bukan menu.</p>
+  <div class="card"><div class="legend"><span><i style="border:2.5px solid var(--or)"></i>Menu di sistem</span><span><i style="border:1.5px dashed var(--mute);background:var(--soft)"></i>Kejadian di lapangan</span><span><i style="background:var(--gr);height:3px"></i>Uang masuk</span><span><i style="background:var(--rd);height:3px"></i>Uang keluar</span></div><div class="scroll">${svg}</div></div>
+  <div class="two"><div class="card"><h2>Langkah demi langkah</h2><ol class="steps"><li>Calon pelanggan melihat website dan mengecek perkiraan ongkos.</li><li>Admin menghitung jarak dan harga pasti di menu <a href="#tarif">Jarak & tarif</a>.</li><li>Admin mencari truk yang kosong di tanggal itu di menu <a href="#armada">Armada</a>.</li><li>Order disimpan, nomor resi keluar otomatis, resi dibawa sopir.</li><li>Truk berangkat. Setelah barang sampai, status order diubah jadi Selesai.</li><li>Order yang selesai dikumpulkan jadi satu invoice per mitra.</li><li>Saat mitra membayar, admin klik Tandai lunas.</li><li>Biaya lain seperti gaji, servis, dan sewa kantor dicatat manual di menu Kas.</li><li>Kas otomatis berisi uang jalan (dari order selesai) dan pembayaran invoice.</li><li>Laporan harian merangkum order, truk di jalan, dan kas tiap hari.</li><li>Laba rugi menghitung pendapatan dikurangi biaya, per bulan dan per truk.</li></ol></div>
+  <div class="card"><h2>Hubungan antar menu</h2><table class="stack"><thead><tr><th>Menu</th><th>Mengambil data dari</th><th>Mengirim data ke</th></tr></thead><tbody>${[['Beranda','Armada, Order, Invoice, Kas','(hanya ringkasan)'],['Jarak & tarif','Daftar kota dan tarif per jenis truk','Order (harga dan jarak)'],['Armada','Daftar truk dan jadwal order','Order (truk yang dipilih)'],['Order & resi','Tarif, Armada','Invoice, Kas, Laporan'],['Invoice','Order berstatus Selesai','Kas (saat lunas)'],['Kas','Order, Invoice, input manual','Laporan harian, Laba rugi'],['Laporan harian','Order dan Kas per tanggal','(laporan)'],['Laba rugi','Order dan Kas per bulan','(laporan)']].map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):'<b>'+esc(c)+'</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
 };
 
 /* ---------- docs (resi, invoice) ---------- */
