@@ -57,8 +57,19 @@ section{padding:64px 0}
 .steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;margin-bottom:10px}
 .steps p{color:var(--mute);font-size:.95rem;margin:0}
 @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
-.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .doc{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;scrollbar-width:none}
+.days button{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font:600 .92rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.days button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.dk{border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--mint);color:var(--navy);display:grid;place-items:center;font-weight:700}
+.dk h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:1rem;margin:0 0 2px}
+.dk .sp{color:var(--teal);font-size:.86rem;font-weight:600;margin:0 0 8px;color:#007a82}
+.dk ul{list-style:none;margin:0;padding:0;font-size:.9rem;color:var(--mute)}
+.dk li b{display:inline-block;min-width:62px;color:var(--ink);font-weight:600}
+.dk li.on{color:var(--navy)}.dk li.on b{color:var(--navy)}
+.empty{color:var(--mute)}
 .doc .pic{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#eef3f5 0 10px,#e6edf0 10px 20px);display:grid;place-items:center;color:var(--mute);font-size:.85rem}
 .doc div.t{padding:16px}.doc p{margin:0;color:var(--mute);font-size:.92rem}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:.95rem}
@@ -81,7 +92,7 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 90p
 </head>
 <body>
 
-<div class="proto">Prototype oleh <b>artuphay</b> untuk RS Mata Mencirim 77. Teks bertanda <i class="ph">kuning</i> masih contoh dan perlu diganti data resmi rumah sakit.</div>
+<div class="proto">Prototype oleh <b>artuphay</b> untuk RS Mata Mencirim 77. Jadwal dokter, jam layanan, dan kontak diambil dari Instagram @rsmatam77. Teks bertanda <i class="ph">kuning</i> masih perlu dikonfirmasi.</div>
 
 <header>
   <div class="wrap nav">
@@ -98,19 +109,19 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 90p
 <section class="hero">
   <div class="wrap grid">
     <div>
-      <span class="eyebrow">Jl. Sei Mencirim No. 77, Medan Baru</span>
+      <span class="eyebrow">Rumah Sakit Khusus Mata · Jl. Sei Mencirim No. 77, Medan Baru</span>
       <h1>Periksa mata lebih tenang, dekat dari rumah</h1>
-      <p class="lead">Pemeriksaan mata umum, katarak, kacamata, sampai mata anak. Buat janji lewat WhatsApp, datang sesuai jam, tidak perlu antre lama.</p>
+      <p class="lead">13 dokter spesialis dan subspesialis mata: glaukoma, retina, kornea dan bedah refraktif, mata anak, sampai okuloplasti. Melayani BPJS, umum, dan asuransi.</p>
       <div class="cta">
         <a class="btn btn-wa" href="#" data-wa="Halo RS Mata Mencirim 77, saya ingin membuat janji periksa mata. Nama: ... Keluhan: ... Tanggal yang diinginkan: ...">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c.1.3.6 1.1 1.3 1.7.9.8 1.6 1 1.9 1.2.2.1.4.1.6-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.4z"/></svg>
           Buat Janji via WhatsApp</a>
-        <a class="btn btn-line" href="#layanan">Lihat Layanan</a>
+        <a class="btn btn-line" href="#dokter">Lihat Jadwal Dokter</a>
       </div>
       <div class="facts">
-        <span><b>Senin–Sabtu</b> <i class="ph">08.00–20.00</i></span>
-        <span><b>BPJS & asuransi</b> <i class="ph">sesuaikan</i></span>
-        <span><b>IGD mata</b> <i class="ph">24 jam?</i></span>
+        <span><b>Poliklinik</b> Senin–Jumat 08.00–17.00, Sabtu 08.00–12.00</span>
+        <span><b>UGD</b> 24 jam, setiap hari</span>
+        <span><b>BPJS, umum & asuransi</b></span>
       </div>
     </div>
     <div class="visual" aria-hidden="true">
@@ -126,22 +137,23 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 90p
           <text x="200" y="352" font-size="14" letter-spacing="6">F P T O Z</text>
         </g>
       </svg>
-      <div class="card-float cf1">👓 Cek kacamata<br><b>±30 menit</b> <i class="ph">contoh</i></div>
-      <div class="card-float cf2">📅 Janji via WA<br><b>dibalas di jam kerja</b></div>
+      <div class="card-float cf1">🩺 Dokter mata<br><b>13 spesialis</b></div>
+      <div class="card-float cf2">🚑 UGD mata<br><b>buka 24 jam</b></div>
     </div>
   </div>
 </section>
 
 <section id="layanan">
   <div class="wrap">
-    <div class="sec-head"><h2>Layanan kami</h2><p>Daftar ini <i class="ph">contoh</i>. Kami akan menyesuaikan dengan layanan yang benar-benar tersedia di RS Mata Mencirim 77.</p></div>
+    <div class="sec-head"><h2>Layanan kami</h2><p>Disusun dari keahlian dokter yang praktik di RS Mata Mencirim 77. <i class="ph">Rincian tindakan tiap layanan perlu dikonfirmasi RS.</i></p></div>
     <div class="svc">
-      <article><div class="ic">👁️</div><h3>Pemeriksaan Mata Umum</h3><p>Mata merah, gatal, berair, atau penglihatan kabur. Mulai dari sini.</p></article>
-      <article><div class="ic">👓</div><h3>Refraksi & Kacamata</h3><p>Cek ukuran minus, plus, silinder, dan resep kacamata.</p></article>
-      <article><div class="ic">🔬</div><h3>Katarak</h3><p>Pemeriksaan dan konsultasi tindakan katarak dengan dokter spesialis.</p></article>
-      <article><div class="ic">🧒</div><h3>Mata Anak</h3><p>Skrining penglihatan anak usia sekolah, mata juling, dan mata malas.</p></article>
-      <article><div class="ic">🩺</div><h3>Glaukoma & Retina</h3><p>Pemeriksaan tekanan bola mata dan retina, termasuk untuk pasien diabetes.</p></article>
-      <article><div class="ic">🚑</div><h3>Gawat Darurat Mata</h3><p>Mata terkena benda asing, bahan kimia, atau cedera. <i class="ph">Jam IGD perlu dikonfirmasi</i></p></article>
+      <article><div class="ic">👁️</div><h3>Poli Mata Umum</h3><p>Mata merah, gatal, berair, penglihatan kabur, cek ukuran kacamata. Mulai dari sini.</p></article>
+      <article><div class="ic">🔬</div><h3>Kornea, Lensa & Bedah Refraktif</h3><p>Masalah kornea, lensa mata termasuk katarak, dan koreksi minus.</p></article>
+      <article><div class="ic">🩺</div><h3>Glaukoma</h3><p>Pemeriksaan tekanan bola mata dan saraf mata.</p></article>
+      <article><div class="ic">🎯</div><h3>Retina</h3><p>Pemeriksaan retina, termasuk untuk pasien diabetes dan hipertensi.</p></article>
+      <article><div class="ic">🧒</div><h3>Mata Anak & Strabismus</h3><p>Penglihatan anak, mata juling, dan mata malas.</p></article>
+      <article><div class="ic">✚</div><h3>Okuloplasti & Onkologi Mata</h3><p>Kelopak mata, saluran air mata, rongga mata, dan tumor mata.</p></article>
+      <article><div class="ic">🚑</div><h3>UGD 24 Jam</h3><p>Mata terkena benda asing, bahan kimia, atau cedera. Buka Senin–Minggu, 24 jam.</p></article>
     </div>
   </div>
 </section>
@@ -160,31 +172,29 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 90p
 
 <section id="dokter">
   <div class="wrap">
-    <div class="sec-head"><h2>Dokter spesialis mata</h2><p>Nama, foto, dan keahlian di bawah ini <i class="ph">belum diisi</i>. Kami tunggu data resmi dari rumah sakit.</p></div>
-    <div class="docs">
-      <div class="doc"><div class="pic">Foto dokter</div><div class="t"><h3><i class="ph">Nama Dokter, Sp.M</i></h3><p>Keahlian: <i class="ph">katarak & bedah refraktif</i></p></div></div>
-      <div class="doc"><div class="pic">Foto dokter</div><div class="t"><h3><i class="ph">Nama Dokter, Sp.M</i></h3><p>Keahlian: <i class="ph">mata anak</i></p></div></div>
-      <div class="doc"><div class="pic">Foto dokter</div><div class="t"><h3><i class="ph">Nama Dokter, Sp.M</i></h3><p>Keahlian: <i class="ph">glaukoma & retina</i></p></div></div>
-    </div>
+    <div class="sec-head"><h2>Jadwal dokter</h2><p>Pilih hari untuk melihat dokter yang praktik. Jadwal dapat berubah, jadi hubungi kami lewat WhatsApp sebelum datang.</p></div>
+    <div class="days" id="days" role="tablist"></div>
+    <div class="docs" id="docs"></div>
   </div>
 </section>
 
 <section id="jadwal" class="alt">
   <div class="wrap two">
     <div>
-      <h2>Jadwal praktik</h2>
-      <p style="color:var(--mute)">Semua jam di tabel ini <i class="ph">contoh</i>. Jadwal bisa berubah, jadi pastikan lewat WhatsApp sebelum datang.</p>
+      <h2>Jam layanan</h2>
+      <p style="color:var(--mute)">Berlaku untuk pasien BPJS, umum, dan asuransi.</p>
       <div class="scroll"><table>
-        <tr><th>Hari</th><th>Poli pagi</th><th>Poli sore</th></tr>
-        <tr><td>Senin–Jumat</td><td><i class="ph">08.00–12.00</i></td><td><i class="ph">16.00–20.00</i></td></tr>
-        <tr><td>Sabtu</td><td><i class="ph">08.00–12.00</i></td><td><i class="ph">—</i></td></tr>
-        <tr><td>Minggu & libur</td><td colspan="2"><i class="ph">Tutup / IGD saja</i></td></tr>
+        <tr><th>Layanan</th><th>Jam</th></tr>
+        <tr><td>Poliklinik Senin–Jumat</td><td>08.00–17.00</td></tr>
+        <tr><td>Poliklinik Sabtu</td><td>08.00–12.00</td></tr>
+        <tr><td>Minggu & libur nasional</td><td>Poliklinik tutup</td></tr>
+        <tr><td>UGD (Unit Gawat Darurat)</td><td>Senin–Minggu, 24 jam</td></tr>
       </table></div>
     </div>
     <div>
       <h2>Pembayaran</h2>
-      <p style="color:var(--mute)">Pilihan di bawah <i class="ph">contoh</i>. Kami pasang hanya yang benar-benar diterima rumah sakit.</p>
-      <div class="pay"><span>Umum / pribadi</span><span><i class="ph">BPJS Kesehatan</i></span><span><i class="ph">Asuransi rekanan</i></span><span><i class="ph">Perusahaan rekanan</i></span></div>
+      <p style="color:var(--mute)">Daftar asuransi rekanan <i class="ph">perlu diisi RS</i>.</p>
+      <div class="pay"><span>BPJS Kesehatan</span><span>Umum / pribadi</span><span>Asuransi</span></div>
     </div>
   </div>
 </section>
@@ -193,9 +203,9 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 90p
   <div class="wrap" style="max-width:760px">
     <div class="sec-head"><h2>Pertanyaan yang sering ditanyakan</h2></div>
     <details><summary>Apakah harus buat janji dulu?</summary><p>Tidak wajib, tapi pasien dengan janji dilayani lebih dulu sesuai jam yang disepakati. <i class="ph">sesuaikan kebijakan RS</i></p></details>
-    <details><summary>Apakah menerima BPJS?</summary><p><i class="ph">Isi sesuai kerja sama RS dengan BPJS, termasuk perlu rujukan atau tidak.</i></p></details>
-    <details><summary>Berapa lama pemeriksaan kacamata?</summary><p><i class="ph">Isi perkiraan waktu dari RS.</i></p></details>
-    <details><summary>Bisa datang kalau mata tiba-tiba sakit atau terkena bahan kimia?</summary><p>Segera bilas mata dengan air bersih yang mengalir dan langsung datang. <i class="ph">Cantumkan jam IGD dan nomor darurat RS.</i></p></details>
+    <details><summary>Apakah menerima BPJS?</summary><p>Ya, RS Mata Mencirim 77 melayani pasien BPJS, umum, dan asuransi. <i class="ph">Syarat rujukan BPJS perlu dikonfirmasi RS.</i></p></details>
+    <details><summary>Apakah dokter praktik setiap hari?</summary><p>Tiap dokter punya jadwal sendiri. Lihat bagian Jadwal dokter di atas, lalu konfirmasi lewat WhatsApp karena jadwal dapat berubah.</p></details>
+    <details><summary>Bisa datang kalau mata tiba-tiba sakit atau terkena bahan kimia?</summary><p>Segera bilas mata dengan air bersih yang mengalir dan langsung datang ke UGD kami, yang buka 24 jam setiap hari. Call center: (061) 4522886.</p></details>
   </div>
 </section>
 
@@ -204,9 +214,9 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 90p
     <div>
       <h2>Lokasi & kontak</h2>
       <ul class="contact">
-        <li><b>Alamat</b>Jl. Sei Mencirim No. 77, Kec. Medan Baru, Kota Medan, Sumatera Utara 20154 <i class="ph">cek ulang</i></li>
-        <li><b>WhatsApp janji temu</b><i class="ph">0812-xxxx-xxxx</i></li>
-        <li><b>Telepon</b><i class="ph">(061) xxx-xxxx</i></li>
+        <li><b>Alamat</b>Jl. Sei Mencirim No. 77, Babura, Kec. Medan Baru, Kota Medan, Sumatera Utara 20154</li>
+        <li><b>WhatsApp janji temu</b><a href="#" data-wa="Halo RS Mata Mencirim 77, saya ingin bertanya.">0811-6207-177</a></li>
+        <li><b>Call center</b><a href="tel:+62614522886">(061) 4522886</a></li>
         <li><b>Instagram</b><a href="https://www.instagram.com/rsmatam77" target="_blank" rel="noopener">@rsmatam77</a></li>
       </ul>
       <div class="cta">
@@ -238,8 +248,34 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 90p
 <a class="btn btn-wa fab" href="#" data-wa="Halo RS Mata Mencirim 77, saya ingin membuat janji periksa mata.">Buat Janji</a>
 
 <script>
-// Nomor WA rumah sakit belum ada. Isi WA_NUMBER (format 62812...) untuk mengaktifkan.
-const WA_NUMBER='';
+// Jadwal dari sorotan "Jadwal dokter" Instagram @rsmatam77 (dicek 10 Des 2026)
+const H=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const D=[
+['Dr. dr. Aryani Atiyatul Amra, M.Ked(Oph), Sp.M(K)','Subspesialis Mata Anak & Strabismus',{Senin:'13.30–16.00',Rabu:'13.30–16.00',Kamis:'09.00–11.30'}],
+['dr. Emir El Newi, Sp.M','Subspesialis Glaukoma',{Senin:'16.00–18.00',Selasa:'10.00–12.00',Rabu:'10.00–12.00',Kamis:'16.00–16.30',Jumat:'10.00–12.00',Sabtu:'10.00–12.00'}],
+['dr. Reni Guspita, Sp.M','Subspesialis Retina',{Senin:'09.30–15.00',Selasa:'10.00–11.00',Rabu:'09.30–15.00',Kamis:'10.00–11.00',Jumat:'09.30–15.00'}],
+['dr. Deza Yumardika, M.Ked(Oph), Sp.M','Subspesialis Retina',{Rabu:'16.20–17.00',Kamis:'08.30–12.00',Jumat:'08.30–11.00'}],
+['dr. Muhammad Rony, Sp.M','Subspesialis Retina',{Selasa:'08.00–16.00',Kamis:'10.00–16.00'}],
+['dr. Marina Yusnita Albar, M.Ked(Oph), Sp.M','Subspesialis Kornea, Lensa & Bedah Refraktif',{Senin:'12.00–15.00',Selasa:'12.00–15.00',Rabu:'12.00–15.00',Kamis:'12.00–15.00',Jumat:'12.00–14.00'}],
+['dr. Harmaini, Sp.M','Subspesialis Rekonstruksi, Okuloplasti & Onkologi',{Sabtu:'08.00–12.00'}],
+['dr. Selly Azmeila, M.Ked(Oph), Sp.M','Spesialis Mata',{Senin:'08.00–13.00',Jumat:'08.00–13.00'}],
+['dr. Amelia Rizar, M.Ked(Oph), Sp.M','Spesialis Mata',{Selasa:'08.00–12.00',Rabu:'08.00–12.00',Kamis:'16.00–17.00',Jumat:'14.00–17.00'}],
+['dr. Ibnu Gilang Syawali, M.Ked(Oph), Sp.M','Spesialis Mata',{Selasa:'12.00–17.00',Rabu:'12.00–17.00',Kamis:'08.00–09.00 & 15.00–17.00',Jumat:'08.00–10.00'}],
+['dr. Dwi Atikah Sari, M.Ked(Oph), Sp.M','Spesialis Mata',{Senin:'08.00–11.00 & 15.00–17.00',Selasa:'08.00–11.00 & 15.00–17.00',Rabu:'08.00–11.00 & 15.00–17.00',Sabtu:'08.00–12.00'}],
+['dr. Irna Sari Nasution, Sp.M','Spesialis Mata',{Selasa:'14.00–17.00',Kamis:'08.00–16.00'}],
+['dr. Muhammad Mubarak Hazazi, M.Ked(Oph), Sp.M','Spesialis Mata',{Senin:'08.00–17.00',Selasa:'08.00–17.00',Rabu:'08.00–17.00',Kamis:'08.00–17.00',Jumat:'08.00–17.00',Sabtu:'08.00–12.00'}],
+];
+const ini=n=>n.replace(/^(Dr\. )?dr\. /,'').split(/[ ,]/).filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('');
+let pick=H[(new Date().getDay()+6)%7]||'Semua';if(new Date().getDay()===0)pick='Semua';
+function drawDocs(){
+  document.getElementById('days').innerHTML=['Semua',...H].map(h=>`<button role="tab" aria-selected="${h===pick}" data-day="${h}">${h}</button>`).join('');
+  const list=D.filter(d=>pick==='Semua'||d[2][pick]);
+  document.getElementById('docs').innerHTML=list.length?list.map(([n,sp,j])=>`<div class="dk"><div class="av">${ini(n)}</div><div><h3>${n}</h3><p class="sp">${sp}</p><ul>${H.filter(h=>j[h]).map(h=>`<li class="${h===pick?'on':''}"><b>${h}</b> ${j[h]}</li>`).join('')}</ul></div></div>`).join(''):'<p class="empty">Tidak ada jadwal poliklinik di hari ini. UGD tetap buka 24 jam.</p>';
+}
+document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.dataset.day;drawDocs()}});
+drawDocs();
+// WhatsApp RS dari bio Instagram @rsmatam77
+const WA_NUMBER='628116207177';
 document.querySelectorAll('[data-wa]').forEach(a=>{
   a.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(a.dataset.wa);
   a.target='_blank';a.rel='noopener';
