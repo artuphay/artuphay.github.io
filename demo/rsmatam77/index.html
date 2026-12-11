@@ -114,6 +114,10 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 32p
 .jkn b{display:block;font-size:1.05rem}.jkn span{font-size:.88rem;color:#dff3f4}
 .jkn .stores{display:flex;gap:8px}.jkn .stores a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;white-space:nowrap}
 @media(max-width:600px){.jam .row span{font-size:.92rem}.jam .row b{font-size:.95rem}}
+.visual{aspect-ratio:auto!important;max-width:520px!important;background:#fff;border-radius:22px;padding:14px 10px 8px;box-shadow:0 18px 40px rgba(0,30,45,.35)}
+.visual .gedung{display:block;width:100%;height:auto}
+.cf1{left:-10px;bottom:-18px}.cf2{right:-10px;top:-18px}
+@media(max-width:860px){.hero .grid{gap:44px}}
 </style>
 </head>
 <body>
@@ -150,19 +154,8 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 32p
         <span><b>BPJS, umum & asuransi</b></span>
       </div>
     </div>
-    <div class="visual" aria-hidden="true">
-      <svg viewBox="0 0 400 400">
-        <circle cx="200" cy="200" r="190" fill="#d2eef0"/>
-        <circle cx="200" cy="200" r="140" fill="#fff"/>
-        <path d="M70 200c34-52 78-80 130-80s96 28 130 80c-34 52-78 80-130 80S104 252 70 200z" fill="#00516c"/>
-        <circle cx="200" cy="200" r="52" fill="#009ea7"/>
-        <circle cx="200" cy="200" r="24" fill="#003e53"/>
-        <circle cx="214" cy="186" r="9" fill="#fff"/>
-        <g fill="#00516c" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" text-anchor="middle">
-          <text x="200" y="60" font-size="26">E</text>
-          <text x="200" y="352" font-size="14" letter-spacing="6">F P T O Z</text>
-        </g>
-      </svg>
+    <div class="visual">
+      <img class="gedung" src="img/gedung-1000.webp" srcset="img/gedung-640.webp 640w, img/gedung-1000.webp 1000w" sizes="(max-width:860px) 92vw, 480px" width="1000" height="594" alt="Gedung Rumah Sakit Khusus Mata Mencirim Tujuh Tujuh di Jl. Sei Mencirim No. 77, Medan" fetchpriority="high">
       <div class="card-float cf1">🩺 Dokter mata<br><b>15 spesialis</b></div>
       <div class="card-float cf2">🚑 UGD mata<br><b>buka 24 jam</b></div>
     </div>
