@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prototype Landing Page RS Mata Mencirim 77</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/logo.png">
 <meta name="theme-color" content="#00516c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,7 +26,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdro
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy2);font-weight:700;line-height:1.1}
 .brand small{display:block;font-weight:500;color:var(--mute);font-size:.72rem}
-.logo{width:40px;height:40px;flex:none}
+.logo{width:auto;height:40px;flex:none}
 .menu{display:flex;gap:22px}.menu a{text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem}
 .btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:#178547}
@@ -63,7 +64,7 @@ section{padding:64px 0;scroll-margin-top:64px}
 .days button{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font:600 .92rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
 .days button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .dk{border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px;display:flex;gap:14px;align-items:flex-start}
-.av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--mint);color:var(--navy);display:grid;place-items:center;font-weight:700}
+.av{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--mint);border:2px solid var(--mint)}
 .dk h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:1rem;margin:0 0 2px}
 .dk .sp{color:var(--teal);font-size:.86rem;font-weight:600;margin:0 0 8px;color:#007a82}
 .dk ul{list-style:none;margin:0;padding:0;font-size:.9rem;color:var(--mute)}
@@ -97,7 +98,7 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 90p
 <header>
   <div class="wrap nav">
     <a class="brand" href="#beranda">
-      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#00516c"/><path d="M6 20c4-6.5 8.7-9.5 14-9.5S30 13.5 34 20c-4 6.5-8.7 9.5-14 9.5S10 26.5 6 20z" fill="#fff"/><circle cx="20" cy="20" r="6" fill="#009ea7"/><circle cx="20" cy="20" r="2.6" fill="#003e53"/></svg>
+      <img class="logo" src="img/logo.png" alt="Logo RS Mata Mencirim 77" width="56" height="40">
       <span>RS Mata Mencirim 77<small>Rumah Sakit Khusus Mata · Medan</small></span>
     </a>
     <nav class="menu"><a href="#layanan">Layanan</a><a href="#dokter">Dokter</a><a href="#jadwal">Jadwal</a><a href="#lokasi">Lokasi</a></nav>
@@ -254,28 +255,28 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 90p
 // Jadwal dari gambar Jadwal Poliklinik Dokter terbaru RS (diterima 11 Des 2026)
 const H=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 const D=[
-['Dr. dr. Aryani Atiyatul Amra, M.Ked(Oph), Sp.M(K)','Subspesialis Mata Anak & Strabismus',{Senin:'13.30–16.00',Rabu:'13.30–16.00',Kamis:'09.00–11.30'}],
-['dr. Emir El Newi, Sp.M','Subspesialis Glaukoma',{Senin:'16.00–18.00',Selasa:'10.00–12.00',Rabu:'10.00–12.00',Kamis:'16.00–16.30',Jumat:'10.00–12.00',Sabtu:'10.00–12.00'}],
-['dr. Reni Guspita, Sp.M','Subspesialis Retina',{Senin:'09.30–15.00',Selasa:'10.00–11.00',Rabu:'09.30–15.00',Kamis:'10.00–11.00',Jumat:'09.30–15.00'}],
-['dr. Deza Yumardika, M.Ked(Oph), Sp.M','Subspesialis Retina',{Rabu:'16.20–17.00',Kamis:'10.30–12.00',Jumat:'10.30–12.00'}],
-['dr. Muhammad Rony, Sp.M','Subspesialis Retina',{Rabu:'13.00–16.00',Kamis:'12.00–16.00'}],
-['dr. Marina Yusnita Albar, M.Ked(Oph), Sp.M','Subspesialis Kornea, Lensa & Bedah Refraktif',{Senin:'12.00–15.00',Selasa:'12.00–15.00',Rabu:'12.00–15.00',Kamis:'12.00–15.00',Jumat:'12.00–14.00'}],
-['dr. Harmaini, Sp.M','Subspesialis Rekonstruksi, Okuloplasti & Onkologi',{Sabtu:'08.00–12.00'}],
-['dr. Dwi Maysaroh Arsa, M.Ked(Oph), Sp.M','Subspesialis Rekonstruksi, Okuloplasti & Onkologi',{Senin:'15.30–17.00',Rabu:'15.30–17.00'}],
-['dr. Selly Azmeila, M.Ked(Oph), Sp.M','Spesialis Mata',{Senin:'08.00–13.00',Jumat:'08.00–13.00'}],
-['dr. Amelia Rizar, M.Ked(Oph), Sp.M','Spesialis Mata',{Selasa:'08.00–12.00',Rabu:'08.00–12.00',Kamis:'16.00–17.00',Jumat:'14.00–17.00'}],
-['dr. Ibnu Gilang Syawali, M.Ked(Oph), Sp.M','Spesialis Mata',{Selasa:'12.00–17.00',Rabu:'12.00–17.00',Kamis:'08.00–09.00 & 15.00–17.00',Jumat:'08.00–10.00'}],
-['dr. Dwi Atikah Sari, M.Ked(Oph), Sp.M','Spesialis Mata',{Senin:'08.00–11.00 & 15.00–17.00',Selasa:'08.00–11.00 & 15.00–17.00',Rabu:'08.00–11.00 & 15.00–17.00',Sabtu:'08.00–12.00'}],
-['dr. Irna Sari Nasution, Sp.M','Spesialis Mata',{Selasa:'14.00–17.00',Kamis:'08.00–16.00'}],
-['dr. Muhammad Mubarak Hazazi, M.Ked(Oph), Sp.M','Spesialis Mata',{Senin:'08.00–17.00',Selasa:'08.00–17.00',Rabu:'08.00–17.00',Kamis:'08.00–17.00',Jumat:'08.00–17.00',Sabtu:'08.00–12.00'}],
-['dr. M. Fariz Khibran, Sp.M','Spesialis Mata',{Rabu:'08.00–10.30',Kamis:'08.00–10.30',Sabtu:'08.00–12.00'}],
+['Dr. dr. Aryani Atiyatul Amra, M.Ked(Oph), Sp.M(K)','Subspesialis Mata Anak & Strabismus',{Senin:'13.30–16.00',Rabu:'13.30–16.00',Kamis:'09.00–11.30'},'aryani'],
+['dr. Emir El Newi, Sp.M','Subspesialis Glaukoma',{Senin:'16.00–18.00',Selasa:'10.00–12.00',Rabu:'10.00–12.00',Kamis:'16.00–16.30',Jumat:'10.00–12.00',Sabtu:'10.00–12.00'},'emir'],
+['dr. Reni Guspita, Sp.M','Subspesialis Retina',{Senin:'09.30–15.00',Selasa:'10.00–11.00',Rabu:'09.30–15.00',Kamis:'10.00–11.00',Jumat:'09.30–15.00'},'reni'],
+['dr. Deza Yumardika, M.Ked(Oph), Sp.M','Subspesialis Retina',{Rabu:'16.20–17.00',Kamis:'10.30–12.00',Jumat:'10.30–12.00'},'deza'],
+['dr. Muhammad Rony, Sp.M','Subspesialis Retina',{Rabu:'13.00–16.00',Kamis:'12.00–16.00'},'rony'],
+['dr. Marina Yusnita Albar, M.Ked(Oph), Sp.M','Subspesialis Kornea, Lensa & Bedah Refraktif',{Senin:'12.00–15.00',Selasa:'12.00–15.00',Rabu:'12.00–15.00',Kamis:'12.00–15.00',Jumat:'12.00–14.00'},'marina'],
+['dr. Harmaini, Sp.M','Subspesialis Rekonstruksi, Okuloplasti & Onkologi',{Sabtu:'08.00–12.00'},'harmaini'],
+['dr. Dwi Maysaroh Arsa, M.Ked(Oph), Sp.M','Subspesialis Rekonstruksi, Okuloplasti & Onkologi',{Senin:'15.30–17.00',Rabu:'15.30–17.00'},'maysaroh'],
+['dr. Selly Azmeila, M.Ked(Oph), Sp.M','Spesialis Mata',{Senin:'08.00–13.00',Jumat:'08.00–13.00'},'selly'],
+['dr. Amelia Rizar, M.Ked(Oph), Sp.M','Spesialis Mata',{Selasa:'08.00–12.00',Rabu:'08.00–12.00',Kamis:'16.00–17.00',Jumat:'14.00–17.00'},'amelia'],
+['dr. Ibnu Gilang Syawali, M.Ked(Oph), Sp.M','Spesialis Mata',{Selasa:'12.00–17.00',Rabu:'12.00–17.00',Kamis:'08.00–09.00 & 15.00–17.00',Jumat:'08.00–10.00'},'ibnu'],
+['dr. Dwi Atikah Sari, M.Ked(Oph), Sp.M','Spesialis Mata',{Senin:'08.00–11.00 & 15.00–17.00',Selasa:'08.00–11.00 & 15.00–17.00',Rabu:'08.00–11.00 & 15.00–17.00',Sabtu:'08.00–12.00'},'atikah'],
+['dr. Irna Sari Nasution, Sp.M','Spesialis Mata',{Selasa:'14.00–17.00',Kamis:'08.00–16.00'},'irna'],
+['dr. Muhammad Mubarak Hazazi, M.Ked(Oph), Sp.M','Spesialis Mata',{Senin:'08.00–17.00',Selasa:'08.00–17.00',Rabu:'08.00–17.00',Kamis:'08.00–17.00',Jumat:'08.00–17.00',Sabtu:'08.00–12.00'},'mubarak'],
+['dr. M. Fariz Khibran, Sp.M','Spesialis Mata',{Rabu:'08.00–10.30',Kamis:'08.00–10.30',Sabtu:'08.00–12.00'},'khibran'],
 ];
 const ini=n=>n.replace(/^(Dr\. )?dr\. /,'').split(/[ ,]/).filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('');
 let pick=H[(new Date().getDay()+6)%7]||'Semua';if(new Date().getDay()===0)pick='Semua';
 function drawDocs(){
   document.getElementById('days').innerHTML=['Semua',...H].map(h=>`<button role="tab" aria-selected="${h===pick}" data-day="${h}">${h}</button>`).join('');
   const list=D.filter(d=>pick==='Semua'||d[2][pick]);
-  document.getElementById('docs').innerHTML=list.length?list.map(([n,sp,j])=>`<div class="dk"><div class="av">${ini(n)}</div><div><h3>${n}</h3><p class="sp">${sp}</p><ul>${H.filter(h=>j[h]).map(h=>`<li class="${h===pick?'on':''}"><b>${h}</b> ${j[h]}</li>`).join('')}</ul></div></div>`).join(''):'<p class="empty">Tidak ada jadwal poliklinik di hari ini. UGD tetap buka 24 jam.</p>';
+  document.getElementById('docs').innerHTML=list.length?list.map(([n,sp,j,f])=>`<div class="dk"><img class="av" src="img/${f}.jpg" alt="Foto ${n}" width="72" height="72" loading="lazy"><div><h3>${n}</h3><p class="sp">${sp}</p><ul>${H.filter(h=>j[h]).map(h=>`<li class="${h===pick?'on':''}"><b>${h}</b> ${j[h]}</li>`).join('')}</ul></div></div>`).join(''):'<p class="empty">Tidak ada jadwal poliklinik di hari ini. UGD tetap buka 24 jam.</p>';
 }
 document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.dataset.day;drawDocs()}});
 drawDocs();
