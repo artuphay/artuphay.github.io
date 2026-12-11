@@ -33,19 +33,17 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdro
 .btn-line{border-color:var(--navy);color:var(--navy);background:#fff}
 .btn-sm{padding:8px 14px;font-size:.9rem}
 @media(max-width:860px){.menu{display:none}}
-.hero{background:linear-gradient(150deg,var(--navy) 0%,var(--navy) 50%,var(--teal) 100%);color:#fff;padding:56px 0 64px}
-.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:72px 0 96px;touch-action:pan-y}
+.hero .grid{display:block;max-width:1120px}
+.hero .grid>div{max-width:620px}
 .eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--navy);font-weight:600;margin-bottom:16px}
 .lead{font-size:1.1rem;color:#d9eef2;max-width:36em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
 .facts{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.92rem;color:#d9eef2}
 .facts b{color:#fff}
 .hero .btn-line{border-color:#fff}
-.visual{position:relative;aspect-ratio:1;max-width:440px;margin:0 auto;width:100%}
-.visual svg{width:100%;height:100%}
-.card-float{position:absolute;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 10px 30px rgba(0,40,55,.25);padding:12px 16px;font-size:.88rem}
 .cf1{left:-6px;bottom:14%}.cf2{right:-6px;top:10%}
-@media(max-width:860px){.hero .grid{grid-template-columns:1fr}.visual{max-width:320px}.hero{padding:36px 0 48px}}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr}.hero{padding:36px 0 48px}}
 section{padding:64px 0;scroll-margin-top:64px}
 .sec-head{max-width:640px;margin-bottom:32px}.sec-head p{color:var(--mute)}
 .alt{background:var(--sand)}
@@ -101,7 +99,6 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 32p
   .lead{font-size:1rem}
   .hero .cta{flex-direction:column;align-items:stretch}.hero .cta .btn{justify-content:center}
   .facts{flex-direction:column;gap:4px;font-size:.88rem}
-  .visual{max-width:260px}
 }
 .izin{display:flex;flex-direction:column;gap:2px;margin:0 0 1em;padding:12px 14px;border:1px solid rgba(255,255,255,.15);border-radius:10px;max-width:520px}
 .izin b{color:#fff;font-weight:600}.izin .nw{white-space:nowrap}
@@ -114,20 +111,22 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 32p
 .jkn b{display:block;font-size:1.05rem}.jkn span{font-size:.88rem;color:#dff3f4}
 .jkn .stores{display:flex;gap:8px}.jkn .stores a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;white-space:nowrap}
 @media(max-width:600px){.jam .row span{font-size:.92rem}.jam .row b{font-size:.95rem}}
-.visual{aspect-ratio:auto!important;max-width:520px!important;background:#fff;border-radius:22px;padding:14px 10px 8px;box-shadow:0 18px 40px rgba(0,30,45,.35)}
-.visual{padding:0!important;overflow:visible}
-.slides{position:relative;aspect-ratio:3/2;border-radius:22px;overflow:hidden;background:#fff}
-.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s ease}
-.slide.on{opacity:1}
-.slide img{width:100%;height:100%;object-fit:cover;display:block}
-.slide.contain img{object-fit:contain;padding:10px}
-.slide figcaption{position:absolute;left:12px;top:12px;background:rgba(0,62,83,.82);color:#fff;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px}
-.dots{position:absolute;right:12px;bottom:14px;display:flex;gap:6px;z-index:2}
-.dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,62,83,.5);cursor:pointer}
-.dots button[aria-current=true]{background:#fff;width:22px;border-radius:5px}
-@media(prefers-reduced-motion:reduce){.slide{transition:none}}
-.cf1{left:-10px;bottom:-22px;z-index:3}.cf2{right:-10px;top:-18px;z-index:3}
 @media(max-width:860px){.hero .grid{gap:44px}}
+.hero>.wrap{position:relative;z-index:2}
+.hero .slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.slide figcaption{position:absolute;right:20px;bottom:22px;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.2);background:rgba(0,62,83,.75);color:#fff;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px}
+.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(0,81,108,.92) 0%,rgba(0,81,108,.8) 45%,rgba(0,158,167,.3) 100%)}
+.arr{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,62,83,.45);color:#fff;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+.arr:hover{background:rgba(0,62,83,.75)}
+.prev{left:14px}.next{right:14px}
+.hero .dots{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:6px;z-index:3}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer}
+.dots button[aria-current=true]{background:#fff;width:22px;border-radius:5px}
+@media(max-width:860px){.arr{display:none}.shade{background:linear-gradient(180deg,rgba(0,81,108,.86) 0%,rgba(0,81,108,.78) 55%,rgba(0,110,130,.5) 100%)}.hero{padding:40px 0 84px}.slide figcaption{right:auto;left:20px;bottom:18px}.hero .dots{left:auto;right:20px;transform:none;bottom:24px}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
 </style>
 </head>
 <body>
@@ -147,6 +146,11 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 32p
 
 <main id="beranda">
 <section class="hero">
+  <div class="slides" id="slides" aria-roledescription="carousel" aria-label="Foto rumah sakit"><figure class="slide on"><img src="img/gedung-1600.webp" srcset="img/gedung-640.webp 640w, img/gedung-1000.webp 1000w, img/gedung-1600.webp 1600w" sizes="100vw" alt="Gedung Rumah Sakit Khusus Mata Mencirim Tujuh Tujuh" fetchpriority="high"><figcaption>Gedung RS Mata Mencirim 77</figcaption></figure><figure class="slide"><img src="img/operasi-1-1600.webp" srcset="img/operasi-1-640.webp 640w, img/operasi-1-1000.webp 1000w, img/operasi-1-1600.webp 1600w" sizes="100vw" alt="Ruang operasi mata" loading="lazy"><figcaption>Ruang operasi</figcaption></figure><figure class="slide"><img src="img/operasi-2-1600.webp" srcset="img/operasi-2-640.webp 640w, img/operasi-2-1000.webp 1000w, img/operasi-2-1600.webp 1600w" sizes="100vw" alt="Ruang operasi mata" loading="lazy"><figcaption>Ruang operasi</figcaption></figure></div>
+  <div class="shade" aria-hidden="true"></div>
+  <button class="arr prev" id="prev" aria-label="Foto sebelumnya">‹</button>
+  <button class="arr next" id="next" aria-label="Foto berikutnya">›</button>
+  <div class="dots" id="dots"></div>
   <div class="wrap grid">
     <div>
       <span class="eyebrow"><span class="long">Rumah Sakit Khusus Mata · </span>Jl. Sei Mencirim No. 77, Medan Baru</span>
@@ -163,11 +167,6 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 32p
         <span><b>UGD</b> 24 jam, setiap hari</span>
         <span><b>BPJS, umum & asuransi</b></span>
       </div>
-    </div>
-    <div class="visual">
-      <div class="slides" id="slides"><figure class="slide on contain"><img src="img/gedung-1000.webp" srcset="img/gedung-640.webp 640w, img/gedung-1000.webp 1000w" sizes="(max-width:860px) 92vw, 500px" width="1000" height="667" alt="Gedung Rumah Sakit Khusus Mata Mencirim Tujuh Tujuh di Jl. Sei Mencirim No. 77, Medan" fetchpriority="high"><figcaption>Gedung RS Mata Mencirim 77</figcaption></figure><figure class="slide"><img src="img/operasi-1-1000.webp" srcset="img/operasi-1-640.webp 640w, img/operasi-1-1000.webp 1000w" sizes="(max-width:860px) 92vw, 500px" width="1000" height="667" alt="Ruang operasi mata RS Mata Mencirim 77" loading="lazy"><figcaption>Ruang operasi</figcaption></figure><figure class="slide"><img src="img/operasi-2-1000.webp" srcset="img/operasi-2-640.webp 640w, img/operasi-2-1000.webp 1000w" sizes="(max-width:860px) 92vw, 500px" width="1000" height="667" alt="Ruang operasi mata RS Mata Mencirim 77" loading="lazy"><figcaption>Ruang operasi</figcaption></figure><div class="dots" id="dots"></div></div>
-      <div class="card-float cf1">🩺 Dokter mata<br><b>15 spesialis</b></div>
-      <div class="card-float cf2">🚑 UGD mata<br><b>buka 24 jam</b></div>
     </div>
   </div>
 </section>
@@ -326,11 +325,15 @@ document.querySelectorAll('[data-wa]').forEach(a=>{
 });
 
 
-// Foto bergeser otomatis di hero
-(()=>{const sl=[...document.querySelectorAll('#slides .slide')],dots=document.getElementById('dots');let k=0,t;
+// Foto latar hero: geser otomatis, panah, titik, dan swipe
+(()=>{const hero=document.querySelector('.hero'),sl=[...document.querySelectorAll('#slides .slide')],dots=document.getElementById('dots');let k=0,t;
 const go=n=>{sl[k].classList.remove('on');k=(n+sl.length)%sl.length;sl[k].classList.add('on');[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===k))};
+const start=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(k+1),5000)};
+const step=d=>{go(k+d);start()};
 sl.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Foto '+(i+1));b.setAttribute('aria-current',i===0);b.onclick=()=>{go(i);start()};dots.appendChild(b)});
-const start=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(k+1),4500)};
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+let x0=null,y0=0;hero.addEventListener('touchstart',e=>{if(e.target.closest('a,button'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+hero.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)});
 start();})();
 </script>
 </body>
