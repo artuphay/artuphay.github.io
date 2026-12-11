@@ -105,6 +105,15 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 32p
 }
 .izin{display:flex;flex-direction:column;gap:2px;margin:0 0 1em;padding:12px 14px;border:1px solid rgba(255,255,255,.15);border-radius:10px;max-width:520px}
 .izin b{color:#fff;font-weight:600}.izin .nw{white-space:nowrap}
+.jam{display:flex;flex-direction:column;gap:10px}
+.jam .row{display:flex;align-items:stretch;border:2px solid var(--navy);border-radius:14px 18px 14px 18px;overflow:hidden;background:#fff}
+.jam .row span{flex:1;display:flex;align-items:center;padding:12px 14px;font-weight:700;color:var(--navy2)}
+.jam .row b{flex:none;width:46%;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--navy);color:#fff;padding:10px 12px;border-radius:22px 0 0 0;font-size:1.05rem;line-height:1.25}
+.jam .row.tutup b{background:#c8102e}
+.jkn{margin-top:18px;border-radius:16px;padding:16px 18px;background:linear-gradient(90deg,var(--navy),var(--teal));color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.jkn b{display:block;font-size:1.05rem}.jkn span{font-size:.88rem;color:#dff3f4}
+.jkn .stores{display:flex;gap:8px}.jkn .stores a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;white-space:nowrap}
+@media(max-width:600px){.jam .row span{font-size:.92rem}.jam .row b{font-size:.95rem}}
 </style>
 </head>
 <body>
@@ -201,15 +210,18 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 32p
 <section id="jadwal" class="alt">
   <div class="wrap two">
     <div>
-      <h2>Jam layanan</h2>
-      <p style="color:var(--mute)">Berlaku untuk pasien BPJS, umum, dan asuransi.</p>
-      <div class="scroll"><table>
-        <tr><th>Layanan</th><th>Jam</th></tr>
-        <tr><td>Poliklinik Senin–Jumat</td><td>08.00–17.00</td></tr>
-        <tr><td>Poliklinik Sabtu</td><td>08.00–12.00</td></tr>
-        <tr><td>Minggu & libur nasional</td><td>Poliklinik tutup</td></tr>
-        <tr><td>UGD (Unit Gawat Darurat)</td><td>Senin–Minggu, 24 jam</td></tr>
-      </table></div>
+      <h2>Informasi layanan</h2>
+      <p style="color:var(--mute)">Untuk pasien <b>BPJS, umum & asuransi</b>.</p>
+      <div class="jam">
+        <div class="row"><span>Senin – Jumat</span><b>08.00 – 17.00</b></div>
+        <div class="row"><span>Sabtu</span><b>08.00 – 12.00</b></div>
+        <div class="row"><span>UGD (Unit Gawat Darurat)</span><b>Senin – Minggu<br>24 Jam</b></div>
+        <div class="row tutup"><span>Minggu / Libur Nasional</span><b>Poliklinik Tutup</b></div>
+      </div>
+      <div class="jkn">
+        <div><b>Download Aplikasi Mobile JKN</b><span>Ambil antrean dari rumah tanpa harus menunggu!</span></div>
+        <div class="stores"><a href="https://play.google.com/store/search?q=Mobile%20JKN&c=apps" target="_blank" rel="noopener">Google Play</a><a href="https://apps.apple.com/id/app/mobile-jkn/id1237601115" target="_blank" rel="noopener">App Store</a></div>
+      </div>
     </div>
     <div>
       <h2>Pembayaran</h2>
