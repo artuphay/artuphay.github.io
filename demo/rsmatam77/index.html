@@ -115,8 +115,18 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 32p
 .jkn .stores{display:flex;gap:8px}.jkn .stores a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;white-space:nowrap}
 @media(max-width:600px){.jam .row span{font-size:.92rem}.jam .row b{font-size:.95rem}}
 .visual{aspect-ratio:auto!important;max-width:520px!important;background:#fff;border-radius:22px;padding:14px 10px 8px;box-shadow:0 18px 40px rgba(0,30,45,.35)}
-.visual .gedung{display:block;width:100%;height:auto}
-.cf1{left:-10px;bottom:-18px}.cf2{right:-10px;top:-18px}
+.visual{padding:0!important;overflow:visible}
+.slides{position:relative;aspect-ratio:3/2;border-radius:22px;overflow:hidden;background:#fff}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide.contain img{object-fit:contain;padding:10px}
+.slide figcaption{position:absolute;left:12px;top:12px;background:rgba(0,62,83,.82);color:#fff;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px}
+.dots{position:absolute;right:12px;bottom:14px;display:flex;gap:6px;z-index:2}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,62,83,.5);cursor:pointer}
+.dots button[aria-current=true]{background:#fff;width:22px;border-radius:5px}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+.cf1{left:-10px;bottom:-22px;z-index:3}.cf2{right:-10px;top:-18px;z-index:3}
 @media(max-width:860px){.hero .grid{gap:44px}}
 </style>
 </head>
@@ -155,7 +165,7 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 32p
       </div>
     </div>
     <div class="visual">
-      <img class="gedung" src="img/gedung-1000.webp" srcset="img/gedung-640.webp 640w, img/gedung-1000.webp 1000w" sizes="(max-width:860px) 92vw, 480px" width="1000" height="594" alt="Gedung Rumah Sakit Khusus Mata Mencirim Tujuh Tujuh di Jl. Sei Mencirim No. 77, Medan" fetchpriority="high">
+      <div class="slides" id="slides"><figure class="slide on contain"><img src="img/gedung-1000.webp" srcset="img/gedung-640.webp 640w, img/gedung-1000.webp 1000w" sizes="(max-width:860px) 92vw, 500px" width="1000" height="667" alt="Gedung Rumah Sakit Khusus Mata Mencirim Tujuh Tujuh di Jl. Sei Mencirim No. 77, Medan" fetchpriority="high"><figcaption>Gedung RS Mata Mencirim 77</figcaption></figure><figure class="slide"><img src="img/operasi-1-1000.webp" srcset="img/operasi-1-640.webp 640w, img/operasi-1-1000.webp 1000w" sizes="(max-width:860px) 92vw, 500px" width="1000" height="667" alt="Ruang operasi mata RS Mata Mencirim 77" loading="lazy"><figcaption>Ruang operasi</figcaption></figure><figure class="slide"><img src="img/operasi-2-1000.webp" srcset="img/operasi-2-640.webp 640w, img/operasi-2-1000.webp 1000w" sizes="(max-width:860px) 92vw, 500px" width="1000" height="667" alt="Ruang operasi mata RS Mata Mencirim 77" loading="lazy"><figcaption>Ruang operasi</figcaption></figure><div class="dots" id="dots"></div></div>
       <div class="card-float cf1">🩺 Dokter mata<br><b>15 spesialis</b></div>
       <div class="card-float cf2">🚑 UGD mata<br><b>buka 24 jam</b></div>
     </div>
@@ -315,6 +325,13 @@ document.querySelectorAll('[data-wa]').forEach(a=>{
   a.target='_blank';a.rel='noopener';
 });
 
+
+// Foto bergeser otomatis di hero
+(()=>{const sl=[...document.querySelectorAll('#slides .slide')],dots=document.getElementById('dots');let k=0,t;
+const go=n=>{sl[k].classList.remove('on');k=(n+sl.length)%sl.length;sl[k].classList.add('on');[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===k))};
+sl.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Foto '+(i+1));b.setAttribute('aria-current',i===0);b.onclick=()=>{go(i);start()};dots.appendChild(b)});
+const start=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(k+1),4500)};
+start();})();
 </script>
 </body>
 </html>
