@@ -86,20 +86,34 @@ summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0;color:var(--mut
 .contact li{list-style:none;margin-bottom:14px;padding-left:0}.contact{padding:0;margin:0}
 .contact b{display:block;font-size:.85rem;color:var(--mute);font-weight:500}
 .band{background:linear-gradient(90deg,var(--navy),#00687f);color:#fff;text-align:center;padding:56px 0}.band p{color:#cfe3ea}
-footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 90px}footer a{color:#fff}
-.fab{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-@media(min-width:861px){.fab{display:none}}
+footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 32px}footer a{color:#fff}
+
+.btn{white-space:nowrap}
+.proto .short{display:none}
+@media(max-width:600px){
+  .proto{font-size:.78rem;padding:6px 12px}
+  .proto .short{display:inline}.proto .long,.eyebrow .long,.brand .long{display:none}
+  .nav{height:58px}.logo{height:34px}
+  .brand{font-size:.95rem;gap:8px}.brand small{font-size:.68rem}
+  header .btn-sm{padding:7px 12px;font-size:.85rem}
+  .eyebrow{font-size:.78rem;padding:4px 10px;margin-bottom:12px}
+  h1{font-size:1.95rem}
+  .lead{font-size:1rem}
+  .hero .cta{flex-direction:column;align-items:stretch}.hero .cta .btn{justify-content:center}
+  .facts{flex-direction:column;gap:4px;font-size:.88rem}
+  .visual{max-width:260px}
+}
 </style>
 </head>
 <body>
 
-<div class="proto">Prototype oleh <b>artuphay</b> untuk RS Mata Mencirim 77. Jadwal dokter sesuai jadwal poliklinik terbaru dari RS; jam layanan dan kontak dari Instagram @rsmatam77. Teks bertanda <i class="ph">kuning</i> masih perlu dikonfirmasi.</div>
+<div class="proto"><span class="short">Prototype oleh <b>artuphay</b> · teks <i class="ph">kuning</i> perlu dikonfirmasi</span><span class="long">Prototype oleh <b>artuphay</b> untuk RS Mata Mencirim 77. Jadwal dokter sesuai jadwal poliklinik terbaru dari RS; jam layanan dan kontak dari Instagram @rsmatam77. Teks bertanda <i class="ph">kuning</i> masih perlu dikonfirmasi.</span></div>
 
 <header>
   <div class="wrap nav">
     <a class="brand" href="#beranda">
       <img class="logo" src="img/logo.png" alt="Logo RS Mata Mencirim 77" width="56" height="40">
-      <span>RS Mata Mencirim 77<small>Rumah Sakit Khusus Mata · Medan</small></span>
+      <span>RS Mata Mencirim 77<small>Rumah Sakit Khusus Mata<span class="long"> · Medan</span></small></span>
     </a>
     <nav class="menu"><a href="#layanan">Layanan</a><a href="#dokter">Dokter</a><a href="#jadwal">Jadwal</a><a href="#lokasi">Lokasi</a></nav>
     <a class="btn btn-wa btn-sm" href="#" data-wa="Halo RS Mata Mencirim 77, saya ingin membuat janji periksa mata.">Buat Janji</a>
@@ -110,7 +124,7 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 90p
 <section class="hero">
   <div class="wrap grid">
     <div>
-      <span class="eyebrow">Rumah Sakit Khusus Mata · Jl. Sei Mencirim No. 77, Medan Baru</span>
+      <span class="eyebrow"><span class="long">Rumah Sakit Khusus Mata · </span>Jl. Sei Mencirim No. 77, Medan Baru</span>
       <h1>Periksa mata lebih tenang, dekat dari rumah</h1>
       <p class="lead">15 dokter spesialis dan subspesialis mata: glaukoma, retina, kornea dan bedah refraktif, mata anak, sampai okuloplasti. Melayani BPJS, umum, dan asuransi.</p>
       <div class="cta">
@@ -120,7 +134,7 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 90p
         <a class="btn btn-line" href="#dokter">Lihat Jadwal Dokter</a>
       </div>
       <div class="facts">
-        <span><b>Poliklinik</b> Senin–Jumat 08.00–17.00, Sabtu 08.00–12.00</span>
+        <span><b>Poliklinik</b> Senin–Jumat 08.00–17.00 · <span style="white-space:nowrap">Sabtu 08.00–12.00</span></span>
         <span><b>UGD</b> 24 jam, setiap hari</span>
         <span><b>BPJS, umum & asuransi</b></span>
       </div>
@@ -249,7 +263,7 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 90p
   </div>
 </footer>
 
-<a class="btn btn-wa fab" href="#" data-wa="Halo RS Mata Mencirim 77, saya ingin membuat janji periksa mata.">Buat Janji</a>
+
 
 <script>
 // Jadwal dari gambar Jadwal Poliklinik Dokter terbaru RS (diterima 11 Des 2026)
@@ -286,6 +300,7 @@ document.querySelectorAll('[data-wa]').forEach(a=>{
   a.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(a.dataset.wa);
   a.target='_blank';a.rel='noopener';
 });
+
 </script>
 </body>
 </html>
