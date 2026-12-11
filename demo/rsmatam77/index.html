@@ -117,7 +117,6 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 32p
 .slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
 .slide.on{opacity:1}
 .slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.slide figcaption{position:absolute;right:20px;bottom:22px;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.2);background:rgba(0,62,83,.75);color:#fff;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px}
 .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(0,81,108,.92) 0%,rgba(0,81,108,.8) 45%,rgba(0,158,167,.3) 100%)}
 .arr{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,62,83,.45);color:#fff;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
 .arr:hover{background:rgba(0,62,83,.75)}
@@ -125,8 +124,11 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 32p
 .hero .dots{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:6px;z-index:3}
 .dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer}
 .dots button[aria-current=true]{background:#fff;width:22px;border-radius:5px}
-@media(max-width:860px){.arr{display:none}.shade{background:linear-gradient(180deg,rgba(0,81,108,.86) 0%,rgba(0,81,108,.78) 55%,rgba(0,110,130,.5) 100%)}.hero{padding:40px 0 84px}.slide figcaption{right:auto;left:20px;bottom:18px}.hero .dots{left:auto;right:20px;transform:none;bottom:24px}}
+@media(max-width:860px){.arr{display:none}.shade{background:linear-gradient(180deg,rgba(0,81,108,.86) 0%,rgba(0,81,108,.78) 55%,rgba(0,110,130,.5) 100%)}.hero{padding:40px 0 84px}.hero .dots{left:auto;right:20px;transform:none;bottom:24px}}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}}
+main p,.svc p,.steps p,.dk p,details p,footer p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-justify:inter-word}
+.sec-head p,.band p{text-align:justify}
+@media(max-width:860px){.band p{text-align:justify;text-align-last:center}}
 </style>
 </head>
 <body>
@@ -146,7 +148,7 @@ footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 32p
 
 <main id="beranda">
 <section class="hero">
-  <div class="slides" id="slides" aria-roledescription="carousel" aria-label="Foto rumah sakit"><figure class="slide on"><img src="img/gedung-1600.webp" srcset="img/gedung-640.webp 640w, img/gedung-1000.webp 1000w, img/gedung-1600.webp 1600w" sizes="100vw" alt="Gedung Rumah Sakit Khusus Mata Mencirim Tujuh Tujuh" fetchpriority="high"><figcaption>Gedung RS Mata Mencirim 77</figcaption></figure><figure class="slide"><img src="img/operasi-1-1600.webp" srcset="img/operasi-1-640.webp 640w, img/operasi-1-1000.webp 1000w, img/operasi-1-1600.webp 1600w" sizes="100vw" alt="Ruang operasi mata" loading="lazy"><figcaption>Ruang operasi</figcaption></figure><figure class="slide"><img src="img/operasi-2-1600.webp" srcset="img/operasi-2-640.webp 640w, img/operasi-2-1000.webp 1000w, img/operasi-2-1600.webp 1600w" sizes="100vw" alt="Ruang operasi mata" loading="lazy"><figcaption>Ruang operasi</figcaption></figure></div>
+  <div class="slides" id="slides" aria-roledescription="carousel" aria-label="Foto rumah sakit"><figure class="slide on"><img src="img/gedung-1600.webp" srcset="img/gedung-640.webp 640w, img/gedung-1000.webp 1000w, img/gedung-1600.webp 1600w" sizes="100vw" alt="Gedung Rumah Sakit Khusus Mata Mencirim Tujuh Tujuh" fetchpriority="high"></figure><figure class="slide"><img src="img/operasi-1-1600.webp" srcset="img/operasi-1-640.webp 640w, img/operasi-1-1000.webp 1000w, img/operasi-1-1600.webp 1600w" sizes="100vw" alt="Ruang operasi mata" loading="lazy"></figure><figure class="slide"><img src="img/operasi-2-1600.webp" srcset="img/operasi-2-640.webp 640w, img/operasi-2-1000.webp 1000w, img/operasi-2-1600.webp 1600w" sizes="100vw" alt="Ruang operasi mata" loading="lazy"></figure></div>
   <div class="shade" aria-hidden="true"></div>
   <button class="arr prev" id="prev" aria-label="Foto sebelumnya">‹</button>
   <button class="arr next" id="next" aria-label="Foto berikutnya">›</button>
