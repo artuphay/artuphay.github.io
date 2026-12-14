@@ -67,7 +67,7 @@ section.blk{padding:40px 0}
 .video>div{position:relative}
 .testi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:860px){.testi{grid-template-columns:1fr}}
-.tcard{background:#fff;border:1px dashed #c9d8dc;border-radius:16px;padding:20px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
 .tcard .q{font-size:2rem;line-height:1;color:var(--teal);font-family:Fraunces,serif}
 .tcard p{color:var(--mute)}
 .tcard b{display:block}.tcard small{color:var(--mute)}
@@ -184,7 +184,7 @@ dialog.pop[open]{display:flex;flex-direction:column;overflow:hidden}
   <div class="wrap">
     <div class="sec-head"><h2 data-t="vTitle">Video profil</h2><p data-t="vSub">Kenali RS Mata Mencirim 77 lebih dekat.</p></div>
     <!-- Ganti blok .video ini dengan iframe YouTube setelah RS mengirim link video profil -->
-    <div class="video"><img src="img/operasi-1-1000.webp" alt="" loading="lazy"><div><div class="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><b data-t="vPh">Video profil RS akan tampil di sini</b><br><i class="ph" data-t="vPh2">menunggu link video dari RS</i></div></div>
+    <div class="video"><img src="img/operasi-1-1000.webp" alt="" loading="lazy"><div><div class="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><b data-t="vPh">Video profil RS akan tampil di sini</b><br><i data-t="vPh2" style="font-style:normal;opacity:.85">Lorem ipsum dolor sit amet</i></div></div>
   </div>
 </section>
 
@@ -192,9 +192,9 @@ dialog.pop[open]{display:flex;flex-direction:column;overflow:hidden}
   <div class="wrap">
     <div class="sec-head"><h2 data-t="tTitle">Cerita pasien</h2><p data-t="tSub">Pengalaman pasien yang sudah berobat di RS Mata Mencirim 77.</p></div>
     <div class="testi">
-      <div class="tcard"><div class="q">“</div><p><i class="ph" data-t="tPh">Tempat testimoni pasien. Isi dengan kutipan asli dari pasien yang sudah memberi izin.</i></p><b><i class="ph" data-t="tName">Nama pasien</i></b><small data-t="tSvc1">Pasien operasi katarak</small></div>
-      <div class="tcard"><div class="q">“</div><p><i class="ph" data-t="tPh">Tempat testimoni pasien. Isi dengan kutipan asli dari pasien yang sudah memberi izin.</i></p><b><i class="ph" data-t="tName">Nama pasien</i></b><small data-t="tSvc2">Pasien poli mata anak</small></div>
-      <div class="tcard"><div class="q">“</div><p><i class="ph" data-t="tPh">Tempat testimoni pasien. Isi dengan kutipan asli dari pasien yang sudah memberi izin.</i></p><b><i class="ph" data-t="tName">Nama pasien</i></b><small data-t="tSvc3">Pasien BPJS</small></div>
+      <div class="tcard"><div class="q">“</div><p class="just"><i data-t="tPh" style="font-style:normal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</i></p><b data-t="tName">Lorem Ipsum</b><small data-t="tSvc1">Pasien operasi katarak</small></div>
+      <div class="tcard"><div class="q">“</div><p class="just"><i data-t="tPh" style="font-style:normal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</i></p><b data-t="tName">Lorem Ipsum</b><small data-t="tSvc2">Pasien poli mata anak</small></div>
+      <div class="tcard"><div class="q">“</div><p class="just"><i data-t="tPh" style="font-style:normal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</i></p><b data-t="tName">Lorem Ipsum</b><small data-t="tSvc3">Pasien BPJS</small></div>
     </div>
   </div>
 </section>
@@ -275,8 +275,8 @@ id:{proto:'Prototype oleh <b>artuphay</b> untuk RS Mata Mencirim 77',brandsub:'R
 welcome:'Selamat datang di Rumah Sakit Khusus Mata Mencirim Tujuh Tujuh',welcomeSub:'15 dokter spesialis dan subspesialis mata siap melayani pasien BPJS, umum, dan asuransi. UGD mata buka 24 jam.',
 ctaWa:'Buat Janji via WhatsApp',ctaJadwal:'Lihat Jadwal Dokter',teamCap:'Tim dokter spesialis mata RS Mata Mencirim 77',
 mLayanan:'Layanan Kami',mLayananS:'10 layanan mata',mJanji:'Buat Janji',mJanjiS:'Cukup lewat WhatsApp',mJadwal:'Jadwal Dokter',mJadwalS:'15 dokter, per hari',mInfo:'Informasi Layanan',mInfoS:'Jam buka & UGD 24 jam',mBayar:'Pembayaran',mBayarS:'BPJS, umum & asuransi',mAsuransi:'Asuransi',mAsuransiS:'Rekanan resmi',
-vTitle:'Video profil',vSub:'Kenali RS Mata Mencirim 77 lebih dekat.',vPh:'Video profil RS akan tampil di sini',vPh2:'menunggu link video dari RS',
-tTitle:'Cerita pasien',tSub:'Pengalaman pasien yang sudah berobat di RS Mata Mencirim 77.',tPh:'Tempat testimoni pasien. Isi dengan kutipan asli dari pasien yang sudah memberi izin.',tName:'Nama pasien',tSvc1:'Pasien operasi katarak',tSvc2:'Pasien poli mata anak',tSvc3:'Pasien BPJS',
+vTitle:'Video profil',vSub:'Kenali RS Mata Mencirim 77 lebih dekat.',vPh:'Video profil RS akan tampil di sini',vPh2:'Lorem ipsum dolor sit amet',
+tTitle:'Cerita pasien',tSub:'Pengalaman pasien yang sudah berobat di RS Mata Mencirim 77.',tPh:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',tName:'Lorem Ipsum',tSvc1:'Pasien operasi katarak',tSvc2:'Pasien poli mata anak',tSvc3:'Pasien BPJS',
 maps:'📍 Buka di Google Maps',izin:'Izin Operasional Rumah Sakit',izinTgl:'Tanggal 26 November 2026',by:'Prototype oleh',
 s1:'Kirim WhatsApp',s1d:'Tulis nama, keluhan, dan tanggal yang diinginkan.',s2:'Pilih jadwal',s2d:'Admin membalas dengan jadwal dokter yang tersedia.',s3:'Datang tepat waktu',s3d:'Bawa KTP, kartu BPJS/asuransi, dan kacamata lama bila ada.',s4:'Periksa',s4d:'Langsung ke pendaftaran dan sebutkan janji via WhatsApp.',orCall:'Atau telepon Call Center',
 jadwalNote:'Pilih hari untuk melihat dokter yang praktik. Jadwal dapat berubah, jadi konfirmasi lewat WhatsApp sebelum datang.',
@@ -287,8 +287,8 @@ en:{proto:'Prototype by <b>artuphay</b> for RS Mata Mencirim 77',brandsub:'Eye S
 welcome:'Welcome to Mencirim Tujuh Tujuh Eye Specialty Hospital',welcomeSub:'15 ophthalmologists and eye subspecialists serving BPJS, self-pay, and insured patients. 24-hour eye emergency unit.',
 ctaWa:'Book via WhatsApp',ctaJadwal:'See Doctor Schedule',teamCap:'Our team of ophthalmologists',
 mLayanan:'Our Services',mLayananS:'10 eye services',mJanji:'Book an Appointment',mJanjiS:'Simply via WhatsApp',mJadwal:'Doctor Schedule',mJadwalS:'15 doctors, by day',mInfo:'Opening Hours',mInfoS:'Clinic hours & 24h ER',mBayar:'Payment',mBayarS:'BPJS, self-pay & insurance',mAsuransi:'Insurance',mAsuransiS:'Official partners',
-vTitle:'Profile video',vSub:'Get to know RS Mata Mencirim 77.',vPh:'The hospital profile video will appear here',vPh2:'waiting for the video link from the hospital',
-tTitle:'Patient stories',tSub:'Experiences from patients treated at RS Mata Mencirim 77.',tPh:'Patient testimonial placeholder. Fill with a real quote from a patient who has given permission.',tName:'Patient name',tSvc1:'Cataract surgery patient',tSvc2:'Pediatric eye patient',tSvc3:'BPJS patient',
+vTitle:'Profile video',vSub:'Get to know RS Mata Mencirim 77.',vPh:'The hospital profile video will appear here',vPh2:'Lorem ipsum dolor sit amet',
+tTitle:'Patient stories',tSub:'Experiences from patients treated at RS Mata Mencirim 77.',tPh:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',tName:'Lorem Ipsum',tSvc1:'Cataract surgery patient',tSvc2:'Pediatric eye patient',tSvc3:'BPJS patient',
 maps:'📍 Open in Google Maps',izin:'Hospital Operating License',izinTgl:'Dated 26 November 2026',by:'Prototype by',
 s1:'Send a WhatsApp',s1d:'Write your name, complaint, and preferred date.',s2:'Choose a time',s2d:'Our admin replies with available doctor schedules.',s3:'Arrive on time',s3d:'Bring your ID card, BPJS/insurance card, and old glasses if any.',s4:'Get examined',s4d:'Go to registration and mention your WhatsApp booking.',orCall:'Or call our Call Center',
 jadwalNote:'Choose a day to see which doctors are in clinic. Schedules may change, so please confirm via WhatsApp before visiting.',
