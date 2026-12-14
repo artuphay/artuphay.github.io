@@ -125,6 +125,14 @@ dialog.pop::backdrop{background:rgba(0,30,45,.55);backdrop-filter:blur(2px)}
 .chip small{display:block;color:var(--mute);font-weight:500}
 .note{color:var(--mute);font-size:.88rem}
 .contact{display:grid;gap:8px;margin-top:14px}
+dialog.pop[open]{display:flex;flex-direction:column;overflow:hidden}
+.pop-head{flex:none}
+.pop-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px 24px;scrollbar-width:thin;scrollbar-color:#9cc9cf transparent;scrollbar-gutter:stable}
+.pop-body::-webkit-scrollbar{width:8px}
+.pop-body::-webkit-scrollbar-track{background:transparent;margin:8px 0 14px}
+.pop-body::-webkit-scrollbar-thumb{background:#9cc9cf;border-radius:8px;border:2px solid #fff}
+.pop-body::-webkit-scrollbar-thumb:hover{background:var(--teal)}
+#pop-jadwal .days{position:sticky;top:-18px;z-index:1;background:#fff;margin:0 -18px 12px;padding:10px 18px;box-shadow:0 6px 10px -8px rgba(0,40,55,.25)}
 </style>
 </head>
 <body>
