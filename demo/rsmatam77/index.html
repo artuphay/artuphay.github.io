@@ -132,6 +132,30 @@ dialog.pop[open]{display:flex;flex-direction:column;overflow:hidden}
 .pop-body::-webkit-scrollbar-track{background:transparent;margin:8px 0 14px}
 .pop-body::-webkit-scrollbar-thumb{background:#9cc9cf;border-radius:8px;border:2px solid #fff}
 .pop-body::-webkit-scrollbar-thumb:hover{background:var(--teal)}
+#pop-dokter .pop-body{padding:0}
+.dd-hero{position:relative;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.7),transparent 45%),linear-gradient(160deg,#e6f7f8,#b9e6e8);padding:26px 18px 0;text-align:center;overflow:hidden}
+.dd-hero::before,.dd-hero::after{content:"";position:absolute;width:90px;height:90px;background:rgba(0,158,167,.14);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}
+.dd-hero::before{left:8%;top:18%}.dd-hero::after{right:9%;bottom:22%;width:70px;height:70px}
+.dd-hero img{position:relative;z-index:1;width:min(240px,62vw);aspect-ratio:1;object-fit:cover;border-radius:18px 18px 0 0;display:block;margin:0 auto;box-shadow:0 18px 36px rgba(0,60,80,.22);background:#fff}
+.dd-info{padding:18px 20px 6px}
+.dd-info h3{font-size:1.3rem;color:var(--navy);margin:0 0 6px;line-height:1.3}
+.dd-info .sp1{color:#007a82;font-weight:700;font-size:.92rem;margin:0 0 4px}
+.dd-info .sp2{color:var(--mute);font-size:.9rem;margin:0}
+.dd-jadwal{margin:14px 20px 8px;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:14px;padding:14px 16px}
+.dd-jadwal h4{margin:0 0 6px;color:var(--navy);font-size:1rem}
+.dd-jadwal table{width:100%;border-collapse:collapse;font-size:.92rem}
+.dd-jadwal td{padding:9px 0;border-bottom:1px solid var(--line)}
+.dd-jadwal tr:last-child td{border-bottom:0}
+.dd-jadwal td+td{text-align:right;font-variant-numeric:tabular-nums}
+.dd-jadwal tr.off td{color:#a3b0b6}
+.dd-jadwal tr.today td{color:var(--navy);font-weight:700}
+.dd-act{display:flex;flex-wrap:wrap;gap:10px;padding:10px 20px 22px}
+.dd-act .btn{flex:1 1 200px;justify-content:center}
+.btn-line2{border-color:var(--teal);color:var(--navy);background:#fff}.btn-line2:hover{background:var(--mint)}
+.dd-note{font-size:.8rem;color:var(--mute);margin:0 20px}
+.team img,.dk{cursor:pointer}
+.dk:hover,.dk:focus-visible{border-color:var(--teal);box-shadow:0 6px 18px rgba(0,81,108,.1)}
+.dk .more{display:inline-block;margin-top:6px;font-size:.8rem;font-weight:700;color:var(--teal)}
 #pop-jadwal .days{position:sticky;top:-18px;z-index:1;background:#fff;margin:0 -18px 12px;padding:10px 18px;box-shadow:0 6px 10px -8px rgba(0,40,55,.25)}
 </style>
 </head>
@@ -237,6 +261,7 @@ dialog.pop[open]{display:flex;flex-direction:column;overflow:hidden}
   <div class="docs" id="docs"></div>
 </div></dialog>
 
+<dialog class="pop" id="pop-dokter"><div class="pop-head"><h2 data-t="ddTitle">Profil Dokter</h2><button class="x" data-close aria-label="Tutup">×</button></div><div class="pop-body" id="dd"></div></dialog>
 <dialog class="pop" id="pop-info"><div class="pop-head"><h2 data-t="mInfo">Informasi Layanan</h2><button class="x" data-close aria-label="Tutup">×</button></div><div class="pop-body">
   <p class="note" data-t="infoNote">Untuk pasien BPJS, umum & asuransi.</p>
   <div class="jam">
@@ -282,7 +307,7 @@ s1:'Kirim WhatsApp',s1d:'Tulis nama, keluhan, dan tanggal yang diinginkan.',s2:'
 jadwalNote:'Pilih hari untuk melihat dokter yang praktik. Jadwal dapat berubah, jadi konfirmasi lewat WhatsApp sebelum datang.',
 infoNote:'Untuk pasien BPJS, umum & asuransi.',d15:'Senin – Jumat',d6:'Sabtu',ugd:'UGD (Unit Gawat Darurat)',ugdJam:'Senin – Minggu<br>24 Jam',d7:'Minggu / Libur Nasional',tutup:'Poliklinik Tutup',jkn:'Download Aplikasi Mobile JKN',jknS:'Ambil antrean dari rumah tanpa harus menunggu!',
 bpjsS:'Peserta JKN-KIS',umum:'Umum / pribadi',umumS:'Pasien tanpa jaminan',asr:'Asuransi rekanan',lihatAsr:'Lihat daftar asuransi →',bayarNote:'Untuk informasi biaya dan paket pemeriksaan, hubungi kami lewat WhatsApp.',tanyaBiaya:'Tanya biaya via WhatsApp',asrNote:'Asuransi dan perusahaan rekanan RS Mata Mencirim 77:',
-all:'Semua',none:'Tidak ada jadwal poliklinik di hari ini. UGD tetap buka 24 jam.',waMsg:'Halo RS Mata Mencirim 77, saya ingin membuat janji periksa mata.'},
+all:'Semua',none:'Tidak ada jadwal poliklinik di hari ini. UGD tetap buka 24 jam.',waMsg:'Halo RS Mata Mencirim 77, saya ingin membuat janji periksa mata.',ddTitle:'Profil Dokter',ddJadwal:'Jadwal Praktik',ddLibur:'Tidak praktik',ddSp:'Spesialis Mata',ddK:'Spesialis Mata (Konsultan)',ddWa:'Buat Janji via WhatsApp',ddBack:'← Kembali ke jadwal',ddMore:'Lihat profil →',ddNote:'Jadwal dapat berubah. Konfirmasi lewat WhatsApp sebelum datang.',ddMsg:'Halo RS Mata Mencirim 77, saya ingin membuat janji periksa dengan '},
 en:{proto:'Prototype by <b>artuphay</b> for RS Mata Mencirim 77',brandsub:'Eye Specialty Hospital',janji:'Book',kicker:'Jl. Sei Mencirim No. 77, Medan',
 welcome:'Welcome to Mencirim Tujuh Tujuh Eye Specialty Hospital',welcomeSub:'15 ophthalmologists and eye subspecialists serving BPJS, self-pay, and insured patients. 24-hour eye emergency unit.',
 ctaWa:'Book via WhatsApp',ctaJadwal:'See Doctor Schedule',teamCap:'Our team of ophthalmologists',
@@ -294,7 +319,7 @@ s1:'Send a WhatsApp',s1d:'Write your name, complaint, and preferred date.',s2:'C
 jadwalNote:'Choose a day to see which doctors are in clinic. Schedules may change, so please confirm via WhatsApp before visiting.',
 infoNote:'For BPJS, self-pay & insured patients.',d15:'Monday – Friday',d6:'Saturday',ugd:'Emergency Unit (ER)',ugdJam:'Monday – Sunday<br>24 Hours',d7:'Sunday / Public Holidays',tutup:'Clinic Closed',jkn:'Download the Mobile JKN App',jknS:'Get your queue number from home, no waiting!',
 bpjsS:'JKN-KIS members',umum:'Self-pay',umumS:'Patients without coverage',asr:'Partner insurance',lihatAsr:'See insurance list →',bayarNote:'For costs and check-up packages, please contact us via WhatsApp.',tanyaBiaya:'Ask about costs via WhatsApp',asrNote:'Insurance and corporate partners of RS Mata Mencirim 77:',
-all:'All',none:'No clinic schedule on this day. The emergency unit stays open 24 hours.',waMsg:'Hello RS Mata Mencirim 77, I would like to book an eye examination.'}};
+all:'All',none:'No clinic schedule on this day. The emergency unit stays open 24 hours.',waMsg:'Hello RS Mata Mencirim 77, I would like to book an eye examination.',ddTitle:'Doctor Profile',ddJadwal:'Clinic Schedule',ddLibur:'Not in clinic',ddSp:'Ophthalmologist',ddK:'Ophthalmologist (Consultant)',ddWa:'Book via WhatsApp',ddBack:'← Back to schedule',ddMore:'View profile →',ddNote:'Schedules may change. Please confirm via WhatsApp before visiting.',ddMsg:'Hello RS Mata Mencirim 77, I would like to book an appointment with '}};
 const DAYS={id:['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],en:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
 const SP={'Subspesialis Mata Anak & Strabismus':'Pediatric Ophthalmology & Strabismus','Subspesialis Glaukoma':'Glaucoma Subspecialist','Subspesialis Retina':'Retina Subspecialist','Subspesialis Kornea, Lensa & Bedah Refraktif':'Cornea, Lens & Refractive Surgery','Subspesialis Rekonstruksi, Okuloplasti & Onkologi':'Reconstruction, Oculoplasty & Oncology','Spesialis Mata':'Ophthalmologist'};
 // Jadwal dari gambar Jadwal Poliklinik Dokter terbaru RS (11 Des 2026)
@@ -332,13 +357,26 @@ const S=[
 let L=localStorage.getItem('m77lang')||'id';
 const t=k=>T[L][k];
 let pick=(()=>{const d=new Date().getDay();return d===0?'all':H[d-1]})();
-document.getElementById('team').innerHTML=D.map(d=>`<img src="img/${d[3]}.jpg" alt="${d[0]}" title="${d[0]}" width="74" height="74">`).join('');
+document.getElementById('team').innerHTML=D.map((d,i)=>`<img src="img/${d[3]}.jpg" alt="${d[0]}" title="${d[0]}" width="74" height="74" data-doc="${i}" role="button" tabindex="0">`).join('');
 function drawDocs(){
   const dn=DAYS[L];
   document.getElementById('days').innerHTML=['all',...H].map((h,i)=>`<button role="tab" aria-selected="${h===pick}" data-day="${h}">${i?dn[i-1]:t('all')}</button>`).join('');
   const list=D.filter(d=>pick==='all'||d[2][pick]);
-  document.getElementById('docs').innerHTML=list.length?list.map(([n,sp,j,f])=>`<div class="dk"><img class="av" src="img/${f}.jpg" alt="" width="60" height="60" loading="lazy"><div><h3>${n}</h3><p class="sp">${L==='en'?SP[sp]:sp}</p><ul>${H.filter(h=>j[h]).map(h=>`<li class="${h===pick?'on':''}"><b>${dn[H.indexOf(h)]}</b> ${j[h]}</li>`).join('')}</ul></div></div>`).join(''):`<p class="note">${t('none')}</p>`;
+  document.getElementById('docs').innerHTML=list.length?list.map(([n,sp,j,f])=>`<div class="dk" data-doc="${D.findIndex(x=>x[0]===n)}" data-from="jadwal" role="button" tabindex="0"><img class="av" src="img/${f}.jpg" alt="" width="60" height="60" loading="lazy"><div><h3>${n}</h3><p class="sp">${L==='en'?SP[sp]:sp}</p><ul>${H.filter(h=>j[h]).map(h=>`<li class="${h===pick?'on':''}"><b>${dn[H.indexOf(h)]}</b> ${j[h]}</li>`).join('')}</ul><span class="more">${t('ddMore')}</span></div></div>`).join(''):`<p class="note">${t('none')}</p>`;
 }
+let curDoc=null,docFrom=null;
+function drawDoc(){
+  if(curDoc===null)return;
+  const [n,sp,j,f]=D[curDoc],dn=DAYS[L],today=H[new Date().getDay()-1];
+  const sub=sp.startsWith('Subspesialis')?(L==='en'?SP[sp]+' (subspecialist)':sp):'';
+  document.getElementById('dd').innerHTML=`<div class="dd-hero"><img src="img/${f}.jpg" alt="${n}" width="240" height="240"></div>
+  <div class="dd-info"><h3>${n}</h3><p class="sp1">${/Sp\.M\(K\)/.test(n)?t('ddK'):t('ddSp')}</p>${sub?`<p class="sp2">${sub}</p>`:''}</div>
+  <div class="dd-jadwal"><h4>${t('ddJadwal')}</h4><table>${H.map((h,i)=>`<tr class="${j[h]?'':'off'} ${h===today&&j[h]?'today':''}"><td>${dn[i]}</td><td>${j[h]||t('ddLibur')}</td></tr>`).join('')}</table></div>
+  <p class="dd-note">${t('ddNote')}</p>
+  <div class="dd-act"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t('ddMsg')+n+'.')}">${t('ddWa')}</a>${docFrom?`<button class="btn btn-line2" data-open="jadwal">${t('ddBack')}</button>`:''}</div>`;
+}
+function openDoc(i,from){curDoc=+i;docFrom=from||null;drawDoc();document.querySelectorAll('dialog[open]').forEach(d=>d.close());const d=document.getElementById('pop-dokter');d.showModal();d.querySelector('.pop-body').scrollTop=0}
+document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('[data-doc]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDoc(el.dataset.doc,el.dataset.from)}});
 function drawSvc(){document.getElementById('svc').innerHTML=S.map(s=>`<article><img src="img/ik-${s[0]}.webp" alt="" width="64" height="64" loading="lazy"><div><h3>${L==='en'?s[3]:s[1]}</h3><p class="just">${L==='en'?s[4]:s[2]}</p></div></article>`).join('')}
 function apply(){
   document.documentElement.lang=L;
@@ -346,12 +384,14 @@ function apply(){
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
   document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(t('waMsg'));a.target='_blank';a.rel='noopener'});
   document.querySelectorAll('[data-close]').forEach(b=>b.setAttribute('aria-label',L==='en'?'Close':'Tutup'));
-  drawDocs();drawSvc();
+  drawDocs();drawSvc();drawDoc();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.lang;try{localStorage.setItem('m77lang',L)}catch(e){}apply()});
 document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.dataset.day;drawDocs()}});
 // Pop up
 document.addEventListener('click',e=>{
+  const dc=e.target.closest('[data-doc]');
+  if(dc){openDoc(dc.dataset.doc,dc.dataset.from);return}
   const o=e.target.closest('[data-open]');
   if(o){e.preventDefault();document.querySelectorAll('dialog[open]').forEach(d=>d.close());const d=document.getElementById('pop-'+o.dataset.open);d.showModal();d.querySelector('.pop-body').scrollTop=0;return}
   if(e.target.closest('[data-close]'))e.target.closest('dialog').close();
