@@ -371,7 +371,7 @@ function drawDoc(){
   const sub=sp.startsWith('Subspesialis')?(L==='en'?SP[sp]+' (subspecialist)':sp):'';
   document.getElementById('dd').innerHTML=`<div class="dd-hero"><img src="img/${f}.jpg" alt="${n}" width="240" height="240"></div>
   <div class="dd-info"><h3>${n}</h3><p class="sp1">${/Sp\.M\(K\)/.test(n)?t('ddK'):t('ddSp')}</p>${sub?`<p class="sp2">${sub}</p>`:''}</div>
-  <div class="dd-jadwal"><h4>${t('ddJadwal')}</h4><table>${H.map((h,i)=>`<tr class="${j[h]?'':'off'} ${h===today&&j[h]?'today':''}"><td>${dn[i]}</td><td>${j[h]||t('ddLibur')}</td></tr>`).join('')}</table></div>
+  <div class="dd-jadwal"><h4>${t('ddJadwal')}</h4><table>${H.map((h,i)=>j[h]?`<tr class="${h===today?'today':''}"><td>${dn[i]}</td><td>${j[h]}</td></tr>`:'').join('')}</table></div>
   <p class="dd-note">${t('ddNote')}</p>
   <div class="dd-act"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t('ddMsg')+n+'.')}">${t('ddWa')}</a>${docFrom?`<button class="btn btn-line2" data-open="jadwal">${t('ddBack')}</button>`:''}</div>`;
 }
