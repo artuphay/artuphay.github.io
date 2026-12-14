@@ -3,297 +3,294 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prototype Landing Page RS Mata Mencirim 77</title>
+<title>Prototype RS Mata Mencirim 77</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="img/logo.png">
 <meta name="theme-color" content="#00516c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Prototype oleh artuphay. Warna, layanan, dokter, jadwal dan nomor kontak masih CONTOH:
-   ganti dengan data resmi dari RS Mata Mencirim 77 sebelum dipakai. */
-:root{--navy:#00516c;--navy2:#003e53;--teal:#009ea7;--mint:#e3f5f6;--sand:#e8f6f7;--ink:#1b2a33;--mute:#5d6d76;--line:#e3e9ec;--wa:#1f9d55;--warn:#fff4d6}
+/* Prototype v2 oleh artuphay. Revisi klien 14 Des 2026: menu ringkas + pop up, sambutan dengan foto dokter, video profil, testimoni, dua bahasa (ID/EN). */
+:root{--navy:#00516c;--navy2:#003e53;--teal:#009ea7;--mint:#e3f5f6;--ink:#1b2a33;--mute:#5d6d76;--line:#e3e9ec;--wa:#1f9d55;--warn:#fff4d6}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 .5em}
-h1{font-size:clamp(2rem,6vw,3.3rem)}h2{font-size:clamp(1.6rem,4.5vw,2.3rem)}h3{font-size:1.15rem}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem)}h3{font-size:1.08rem}
 p{margin:0 0 1em}a{color:var(--navy)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.proto{background:var(--warn);font-size:.85rem;text-align:center;padding:8px 14px;border-bottom:1px solid #f0dfa8}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.just{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.proto{background:var(--warn);font-size:.8rem;text-align:center;padding:6px 12px;border-bottom:1px solid #f0dfa8}
 .ph{background:#fff1b8;color:#1b2a33;border-radius:4px;padding:0 4px;font-style:normal}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy2);font-weight:700;line-height:1.1}
-.brand small{display:block;font-weight:500;color:var(--mute);font-size:.72rem}
-.logo{width:auto;height:40px;flex:none}
-.menu{display:flex;gap:22px}.menu a{text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--navy2);font-weight:700;line-height:1.1;font-size:.98rem}
+.brand small{display:block;font-weight:500;color:var(--mute);font-size:.7rem}
+.logo{height:36px;width:auto}
+.right{display:flex;align-items:center;gap:8px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:#fff;padding:6px 10px;font:600 .8rem "Plus Jakarta Sans",sans-serif;color:var(--mute);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;white-space:nowrap;font-family:inherit}
 .btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:#178547}
-.btn-line{border-color:var(--navy);color:var(--navy);background:#fff}
-.btn-sm{padding:8px 14px;font-size:.9rem}
-@media(max-width:860px){.menu{display:none}}
-.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:72px 0 96px;touch-action:pan-y}
-.hero .grid{display:block;max-width:1120px}
-.hero .grid>div{max-width:620px}
-.eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--navy);font-weight:600;margin-bottom:16px}
-.lead{font-size:1.1rem;color:#d9eef2;max-width:36em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
-.facts{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.92rem;color:#d9eef2}
-.facts b{color:#fff}
-.hero .btn-line{border-color:#fff}
-.cf1{left:-6px;bottom:14%}.cf2{right:-6px;top:10%}
-@media(max-width:860px){.hero .grid{grid-template-columns:1fr}.hero{padding:36px 0 48px}}
-section{padding:64px 0;scroll-margin-top:64px}
-.sec-head{max-width:640px;margin-bottom:32px}.sec-head p{color:var(--mute)}
-.alt{background:var(--sand)}
-.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.svc article{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
-.svc .ic{width:44px;height:44px;border-radius:12px;background:var(--mint);display:grid;place-items:center;margin-bottom:12px;color:var(--navy)}
-.svc p{color:var(--mute);font-size:.95rem;margin:0}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
-.steps li{list-style:none;background:#fff;border-radius:16px;padding:22px;border:1px solid var(--line);position:relative}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;margin-bottom:10px}
-.steps p{color:var(--mute);font-size:.95rem;margin:0}
-@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
-.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.doc{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;scrollbar-width:none}
-.days button{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font:600 .92rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
-.days button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.dk{border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px;display:flex;gap:14px;align-items:flex-start}
-.av{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--mint);border:2px solid var(--mint)}
-.dk h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:1rem;margin:0 0 2px}
-.dk .sp{color:var(--teal);font-size:.86rem;font-weight:600;margin:0 0 8px;color:#007a82}
-.dk ul{list-style:none;margin:0;padding:0;font-size:.9rem;color:var(--mute)}
-.dk li b{display:inline-block;min-width:62px;color:var(--ink);font-weight:600}
-.dk li.on{color:var(--navy)}.dk li.on b{color:var(--navy)}
-.empty{color:var(--mute)}
-.doc .pic{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#eef3f5 0 10px,#e6edf0 10px 20px);display:grid;place-items:center;color:var(--mute);font-size:.85rem}
-.doc div.t{padding:16px}.doc p{margin:0;color:var(--mute);font-size:.92rem}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:.95rem}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--navy);color:#fff;font-weight:600}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
-@media(max-width:860px){.two{grid-template-columns:1fr}}
-.pay{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.pay span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:.9rem}
-details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:#fff;margin-bottom:10px}
-summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0;color:var(--mute)}
-.map{border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:var(--mint)}
-.map iframe{width:100%;height:100%;border:0}
-.contact li{list-style:none;margin-bottom:14px;padding-left:0}.contact{padding:0;margin:0}
-.contact b{display:block;font-size:.85rem;color:var(--mute);font-weight:500}
-.band{background:linear-gradient(90deg,var(--navy),#00687f);color:#fff;text-align:center;padding:56px 0}.band p{color:#cfe3ea}
-footer{background:var(--navy2);color:#b7cfd8;font-size:.88rem;padding:28px 0 32px}footer a{color:#fff}
+.btn-line{border-color:#fff;color:var(--navy);background:#fff}
+.btn-sm{padding:7px 14px;font-size:.86rem}
+@media(max-width:520px){.hide-s{display:none}}
 
-.btn{white-space:nowrap}
-.proto .short{display:none}
-@media(max-width:600px){
-  .proto{font-size:.78rem;padding:6px 12px}
-  .proto .short{display:inline}.proto .long,.eyebrow .long,.brand .long{display:none}
-  .nav{height:58px}.logo{height:34px}
-  .brand{font-size:.95rem;gap:8px}.brand small{font-size:.68rem}
-  header .btn-sm{padding:7px 12px;font-size:.85rem}
-  .eyebrow{font-size:.78rem;padding:4px 10px;margin-bottom:12px}
-  h1{font-size:1.95rem}
-  .lead{font-size:1rem}
-  .hero .cta{flex-direction:column;align-items:stretch}.hero .cta .btn{justify-content:center}
-  .facts{flex-direction:column;gap:4px;font-size:.88rem}
-}
-.izin{display:flex;flex-direction:column;gap:2px;margin:0 0 1em;padding:12px 14px;border:1px solid rgba(255,255,255,.15);border-radius:10px;max-width:520px}
-.izin b{color:#fff;font-weight:600}.izin .nw{white-space:nowrap}
-.jam{display:flex;flex-direction:column;gap:10px}
-.jam .row{display:flex;align-items:stretch;border:2px solid var(--navy);border-radius:14px 18px 14px 18px;overflow:hidden;background:#fff}
-.jam .row span{flex:1;display:flex;align-items:center;padding:12px 14px;font-weight:700;color:var(--navy2)}
-.jam .row b{flex:none;width:46%;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--navy);color:#fff;padding:10px 12px;border-radius:22px 0 0 0;font-size:1.05rem;line-height:1.25}
+/* Sambutan */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy) 55%,var(--teal) 100%);color:#fff;text-align:center;padding:40px 0 0;overflow:hidden}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;font-size:.82rem;margin-bottom:14px}
+.hero h1{font-size:clamp(1.8rem,5.6vw,3rem);max-width:820px;margin:0 auto .4em}
+.hero p{color:#d9eef2;max-width:640px;margin:0 auto 22px}
+.hero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:30px}
+.team{display:flex;flex-wrap:wrap;justify-content:center;max-width:600px;margin:0 auto;padding:0 10px 34px}
+.team img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin:-6px -7px;background:#fff;box-shadow:0 6px 16px rgba(0,30,45,.3);transition:transform .2s}
+.team img:hover{transform:translateY(-4px);position:relative;z-index:2}
+.team-cap{font-size:.86rem;color:#cfe8ee;padding-bottom:30px}
+@media(max-width:520px){.team img{width:58px;height:58px;margin:-5px -6px}}
+
+/* Menu ringkas */
+.menu-sec{padding:36px 0 20px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr);gap:10px}}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 12px;cursor:pointer;font:600 1rem "Plus Jakarta Sans",sans-serif;color:var(--navy2);box-shadow:0 4px 14px rgba(0,81,108,.06);transition:.2s}
+.tile:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,81,108,.12)}
+.tile .ic{width:56px;height:56px;border-radius:16px;background:var(--mint);display:grid;place-items:center;font-size:28px}
+.tile small{display:block;font-weight:500;font-size:.78rem;color:var(--mute)}
+
+section.blk{padding:40px 0}
+.alt{background:#f2fafb}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 22px}.sec-head p{color:var(--mute)}
+.video{position:relative;aspect-ratio:16/9;max-width:820px;margin:0 auto;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,var(--navy2),var(--teal));display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
+.video .play{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;margin:0 auto 12px;color:var(--navy)}
+.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.video>div{position:relative}
+.testi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.testi{grid-template-columns:1fr}}
+.tcard{background:#fff;border:1px dashed #c9d8dc;border-radius:16px;padding:20px}
+.tcard .q{font-size:2rem;line-height:1;color:var(--teal);font-family:Fraunces,serif}
+.tcard p{color:var(--mute)}
+.tcard b{display:block}.tcard small{color:var(--mute)}
+
+footer{background:var(--navy2);color:#b7cfd8;font-size:.9rem;padding:32px 0}
+footer a{color:#fff}
+.fgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
+footer b{color:#fff}
+.izin{display:flex;flex-direction:column;gap:2px;margin:0 0 1em;padding:12px 14px;border:1px solid rgba(255,255,255,.15);border-radius:10px}
+.izin .nw{white-space:nowrap}
+
+/* Pop up */
+dialog.pop{border:0;padding:0;border-radius:20px;width:min(760px,calc(100% - 24px));max-height:88vh;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog.pop::backdrop{background:rgba(0,30,45,.55);backdrop-filter:blur(2px)}
+.pop-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:var(--navy);color:#fff}
+.pop-head h2{margin:0;font-size:1.25rem}
+.x{border:0;background:rgba(255,255,255,.18);color:#fff;width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
+.pop-body{padding:18px}
+@media(max-width:600px){dialog.pop{width:100%;max-width:100%;max-height:92vh;margin:auto 0 0;border-radius:20px 20px 0 0}}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.svc{grid-template-columns:1fr}}
+.svc article{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px}
+.svc img{width:64px;height:64px;border-radius:12px;flex:none}
+.svc h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:.95rem;margin:0 0 4px;color:var(--navy2)}
+.svc p{margin:0;font-size:.88rem;color:var(--mute)}
+.steps{list-style:none;padding:0;margin:0 0 16px;counter-reset:s;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700}
+.steps b{display:block}.steps span{color:var(--mute);font-size:.92rem}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+.days button{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font:600 .88rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.days button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.docs{grid-template-columns:1fr}}
+.dk{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:flex-start}
+.av{flex:none;width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--mint)}
+.dk h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:.92rem;margin:0 0 2px}
+.dk .sp{color:#007a82;font-size:.8rem;font-weight:600;margin:0 0 6px}
+.dk ul{list-style:none;margin:0;padding:0;font-size:.85rem;color:var(--mute)}
+.dk li b{display:inline-block;min-width:58px;color:var(--ink);font-weight:600}
+.dk li.on,.dk li.on b{color:var(--navy)}
+.jam{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.jam .row{display:flex;align-items:stretch;border:2px solid var(--navy);border-radius:14px 18px 14px 18px;overflow:hidden}
+.jam .row span{flex:1;display:flex;align-items:center;padding:11px 14px;font-weight:700;color:var(--navy2);font-size:.95rem}
+.jam .row b{flex:none;width:46%;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--navy);color:#fff;padding:9px 10px;border-radius:22px 0 0 0;line-height:1.25}
 .jam .row.tutup b{background:#c8102e}
-.jkn{margin-top:18px;border-radius:16px;padding:16px 18px;background:linear-gradient(90deg,var(--navy),var(--teal));color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.jkn b{display:block;font-size:1.05rem}.jkn span{font-size:.88rem;color:#dff3f4}
-.jkn .stores{display:flex;gap:8px}.jkn .stores a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;white-space:nowrap}
-@media(max-width:600px){.jam .row span{font-size:.92rem}.jam .row b{font-size:.95rem}}
-@media(max-width:860px){.hero .grid{gap:44px}}
-.hero>.wrap{position:relative;z-index:2}
-.hero .slides{position:absolute;inset:0}
-.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
-.slide.on{opacity:1}
-.slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(0,81,108,.92) 0%,rgba(0,81,108,.8) 45%,rgba(0,158,167,.3) 100%)}
-.arr{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,62,83,.45);color:#fff;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
-.arr:hover{background:rgba(0,62,83,.75)}
-.prev{left:14px}.next{right:14px}
-.hero .dots{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:6px;z-index:3}
-.dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer}
-.dots button[aria-current=true]{background:#fff;width:22px;border-radius:5px}
-@media(max-width:860px){.arr{display:none}.shade{background:linear-gradient(180deg,rgba(0,81,108,.86) 0%,rgba(0,81,108,.78) 55%,rgba(0,110,130,.5) 100%)}.hero{padding:40px 0 84px}.hero .dots{left:auto;right:20px;transform:none;bottom:24px}}
-@media(prefers-reduced-motion:reduce){.slide{transition:none}}
-main p,.svc p,.steps p,.dk p,details p,footer p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-justify:inter-word}
-.sec-head p,.band p{text-align:justify}
-@media(max-width:860px){.band p{text-align:justify;text-align-last:center}}
-.svc .ill{width:90px;height:90px;border-radius:16px;display:block;margin-bottom:12px}
+.jkn{border-radius:14px;padding:14px 16px;background:linear-gradient(90deg,var(--navy),var(--teal));color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.jkn b{display:block}.jkn span{font-size:.86rem;color:#dff3f4}
+.jkn a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:5px 12px;font-size:.84rem;font-weight:600;margin-right:6px;white-space:nowrap}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.chips{grid-template-columns:1fr}}
+.chip{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;font-weight:600;color:var(--navy2)}
+.chip i{font-style:normal;width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;flex:none}
+.chip small{display:block;color:var(--mute);font-weight:500}
+.note{color:var(--mute);font-size:.88rem}
+.contact{display:grid;gap:8px;margin-top:14px}
 </style>
 </head>
 <body>
 
-<div class="proto">Prototype oleh <b>artuphay</b> untuk RS Mata Mencirim 77</div>
+<div class="proto" data-t="proto">Prototype oleh <b>artuphay</b> untuk RS Mata Mencirim 77</div>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#beranda">
-      <img class="logo" src="img/logo.png" alt="Logo RS Mata Mencirim 77" width="56" height="40">
-      <span>RS Mata Mencirim 77<small>Rumah Sakit Khusus Mata<span class="long"> · Medan</span></small></span>
+    <a class="brand" href="#">
+      <img class="logo" src="img/logo.png" alt="Logo RS Mata Mencirim 77" width="50" height="36">
+      <span>RS Mata Mencirim 77<small data-t="brandsub">Rumah Sakit Khusus Mata</small></span>
     </a>
-    <nav class="menu"><a href="#layanan">Layanan</a><a href="#dokter">Dokter</a><a href="#jadwal">Jadwal</a><a href="#lokasi">Lokasi</a></nav>
-    <a class="btn btn-wa btn-sm" href="#" data-wa="Halo RS Mata Mencirim 77, saya ingin membuat janji periksa mata.">Buat Janji</a>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Bahasa / Language"><button data-lang="id" aria-pressed="true">ID</button><button data-lang="en" aria-pressed="false">EN</button></div>
+      <a class="btn btn-wa btn-sm hide-s" href="#" data-wa="1" data-t="janji">Buat Janji</a>
+    </div>
   </div>
 </header>
 
-<main id="beranda">
+<main>
 <section class="hero">
-  <div class="slides" id="slides" aria-roledescription="carousel" aria-label="Foto rumah sakit"><figure class="slide on"><img src="img/gedung-1600.webp" srcset="img/gedung-640.webp 640w, img/gedung-1000.webp 1000w, img/gedung-1600.webp 1600w" sizes="100vw" alt="Gedung Rumah Sakit Khusus Mata Mencirim Tujuh Tujuh" fetchpriority="high"></figure><figure class="slide"><img src="img/operasi-1-1600.webp" srcset="img/operasi-1-640.webp 640w, img/operasi-1-1000.webp 1000w, img/operasi-1-1600.webp 1600w" sizes="100vw" alt="Ruang operasi mata" loading="lazy"></figure><figure class="slide"><img src="img/operasi-2-1600.webp" srcset="img/operasi-2-640.webp 640w, img/operasi-2-1000.webp 1000w, img/operasi-2-1600.webp 1600w" sizes="100vw" alt="Ruang operasi mata" loading="lazy"></figure></div>
-  <div class="shade" aria-hidden="true"></div>
-  <button class="arr prev" id="prev" aria-label="Foto sebelumnya">‹</button>
-  <button class="arr next" id="next" aria-label="Foto berikutnya">›</button>
-  <div class="dots" id="dots"></div>
-  <div class="wrap grid">
-    <div>
-      <span class="eyebrow"><span class="long">Rumah Sakit Khusus Mata · </span>Jl. Sei Mencirim No. 77, Medan Baru</span>
-      <h1>Periksa mata lebih tenang, dekat dari rumah</h1>
-      <p class="lead">15 dokter spesialis dan subspesialis mata: glaukoma, retina, kornea dan bedah refraktif, mata anak, sampai okuloplasti. Melayani BPJS, umum, dan asuransi.</p>
-      <div class="cta">
-        <a class="btn btn-wa" href="#" data-wa="Halo RS Mata Mencirim 77, saya ingin membuat janji periksa mata. Nama: ... Keluhan: ... Tanggal yang diinginkan: ...">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c.1.3.6 1.1 1.3 1.7.9.8 1.6 1 1.9 1.2.2.1.4.1.6-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.4z"/></svg>
-          Buat Janji via WhatsApp</a>
-        <a class="btn btn-line" href="#dokter">Lihat Jadwal Dokter</a>
-      </div>
-      <div class="facts">
-        <span><b>Poliklinik</b> Senin–Jumat 08.00–17.00 · <span style="white-space:nowrap">Sabtu 08.00–12.00</span></span>
-        <span><b>UGD</b> 24 jam, setiap hari</span>
-        <span><b>BPJS, umum & asuransi</b></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="layanan">
   <div class="wrap">
-    <div class="sec-head"><h2>Layanan kami</h2><p>Pemeriksaan, pengobatan, dan operasi mata ditangani dokter spesialis dan subspesialis. UGD mata buka 24 jam setiap hari.</p></div>
-    <div class="svc">
-      <article><img class="ill" src="img/ik-konsultasi.webp" width="90" height="90" alt="" loading="lazy"><h3>Konsultasi Dokter Spesialis & Subspesialis</h3><p>Konsultasi bersama dokter spesialis dan subspesialis untuk penanganan yang tepat, menyeluruh, dan profesional.</p></article>
-      <article><img class="ill" src="img/ik-visus.webp" width="90" height="90" alt="" loading="lazy"><h3>Pemeriksaan Visus Mata (Cek Mata, Buta Warna, dll)</h3><p>Pemeriksaan visus mata untuk mengecek ketajaman penglihatan, buta warna, dan kelainan mata lainnya.</p></article>
-      <article><img class="ill" src="img/ik-katarak.webp" width="90" height="90" alt="" loading="lazy"><h3>Operasi Katarak Metode Phacoemulsifikasi</h3><p>Operasi katarak dengan metode phacoemulsifikasi yang modern, cepat, tanpa suntik, tanpa jahitan, dan tanpa perlu rawat inap untuk mengembalikan kejernihan penglihatan.</p></article>
-      <article><img class="ill" src="img/ik-retina.webp" width="90" height="90" alt="" loading="lazy"><h3>Pemeriksaan Saraf Mata (Retina)</h3><p>Pemeriksaan saraf mata (retina) untuk mendeteksi gangguan pada retina dan memastikan kesehatan penglihatan Anda secara menyeluruh.</p></article>
-      <article><img class="ill" src="img/ik-vitreo.webp" width="90" height="90" alt="" loading="lazy"><h3>Operasi Saraf Mata Vitreo Retina</h3><p>Tindakan operasi vitreo retina untuk menangani gangguan pada saraf dan retina mata secara tepat, memulihkan fungsi penglihatan.</p></article>
-      <article><img class="ill" src="img/ik-glaukoma.webp" width="90" height="90" alt="" loading="lazy"><h3>Pemeriksaan Tekanan Bola Mata (Glaukoma)</h3><p>Pemeriksaan tekanan bola mata untuk mendeteksi dan mencegah penyakit glaukoma sejak dini.</p></article>
-      <article><img class="ill" src="img/ik-tumor.webp" width="90" height="90" alt="" loading="lazy"><h3>Pemeriksaan Tumor Mata</h3><p>Pemeriksaan tumor mata untuk mendeteksi adanya benjolan atau kelainan pada jaringan mata secara dini dan akurat.</p></article>
-      <article><img class="ill" src="img/ik-anak.webp" width="90" height="90" alt="" loading="lazy"><h3>Pelayanan Kesehatan Mata Anak</h3><p>Layanan kesehatan mata khusus anak untuk mendeteksi dan menangani gangguan penglihatan sejak dini dengan pendekatan ramah anak.</p></article>
-      <article><img class="ill" src="img/ik-strabismus.webp" width="90" height="90" alt="" loading="lazy"><h3>Pengobatan Strabismus (Mata Juling)</h3><p>Layanan pengobatan strabismus (mata juling) untuk memperbaiki posisi mata dan meningkatkan kualitas penglihatan secara optimal.</p></article>
-      <article><img class="ill" src="img/ik-kornea.webp" width="90" height="90" alt="" loading="lazy"><h3>Operasi Cangkok Kornea</h3><p>Tindakan operasi cangkok kornea untuk mengganti kornea yang rusak dan memulihkan kejernihan serta fungsi penglihatan.</p></article>
+    <span class="kicker" data-t="kicker">Jl. Sei Mencirim No. 77, Medan</span>
+    <h1 data-t="welcome">Selamat datang di Rumah Sakit Khusus Mata Mencirim Tujuh Tujuh</h1>
+    <p data-t="welcomeSub">15 dokter spesialis dan subspesialis mata siap melayani pasien BPJS, umum, dan asuransi. UGD mata buka 24 jam.</p>
+    <div class="cta">
+      <a class="btn btn-wa" href="#" data-wa="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c.1.3.6 1.1 1.3 1.7.9.8 1.6 1 1.9 1.2.2.1.4.1.6-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.4z"/></svg><span data-t="ctaWa">Buat Janji via WhatsApp</span></a>
+      <button class="btn btn-line" data-open="jadwal" data-t="ctaJadwal">Lihat Jadwal Dokter</button>
     </div>
   </div>
+  <div class="team" id="team"></div>
+  <div class="team-cap" data-t="teamCap">Tim dokter spesialis mata RS Mata Mencirim 77</div>
 </section>
 
-<section class="alt">
+<section class="menu-sec">
   <div class="wrap">
-    <div class="sec-head"><h2>Cara buat janji</h2><p>Empat langkah, tanpa perlu datang dulu untuk ambil nomor.</p></div>
-    <ol class="steps" style="padding:0;margin:0">
-      <li><h3>Kirim WhatsApp</h3><p>Tulis nama, keluhan, dan tanggal yang diinginkan.</p></li>
-      <li><h3>Pilih jadwal</h3><p>Admin membalas dengan jadwal dokter yang tersedia.</p></li>
-      <li><h3>Datang tepat waktu</h3><p>Bawa KTP, kartu BPJS/asuransi, dan kacamata lama bila ada.</p></li>
-      <li><h3>Periksa</h3><p>Langsung ke bagian pendaftaran dan sebutkan janji via WA.</p></li>
-    </ol>
+    <div class="tiles">
+      <button class="tile" data-open="layanan"><span class="ic">👁️</span><span><span data-t="mLayanan">Layanan Kami</span><small data-t="mLayananS">10 layanan mata</small></span></button>
+      <button class="tile" data-open="janji"><span class="ic">💬</span><span><span data-t="mJanji">Buat Janji</span><small data-t="mJanjiS">Cukup lewat WhatsApp</small></span></button>
+      <button class="tile" data-open="jadwal"><span class="ic">🩺</span><span><span data-t="mJadwal">Jadwal Dokter</span><small data-t="mJadwalS">15 dokter, per hari</small></span></button>
+      <button class="tile" data-open="info"><span class="ic">🕗</span><span><span data-t="mInfo">Informasi Layanan</span><small data-t="mInfoS">Jam buka & UGD 24 jam</small></span></button>
+      <button class="tile" data-open="bayar"><span class="ic">💳</span><span><span data-t="mBayar">Pembayaran</span><small data-t="mBayarS">BPJS, umum & asuransi</small></span></button>
+      <button class="tile" data-open="asuransi"><span class="ic">🛡️</span><span><span data-t="mAsuransi">Asuransi</span><small data-t="mAsuransiS">Rekanan resmi</small></span></button>
+    </div>
   </div>
 </section>
 
-<section id="dokter">
+<section class="blk alt" id="video">
   <div class="wrap">
-    <div class="sec-head"><h2>Jadwal dokter</h2><p>Pilih hari untuk melihat dokter yang praktik. Jadwal dapat berubah, jadi hubungi kami lewat WhatsApp sebelum datang.</p></div>
-    <div class="days" id="days" role="tablist"></div>
-    <div class="docs" id="docs"></div>
+    <div class="sec-head"><h2 data-t="vTitle">Video profil</h2><p data-t="vSub">Kenali RS Mata Mencirim 77 lebih dekat.</p></div>
+    <!-- Ganti blok .video ini dengan iframe YouTube setelah RS mengirim link video profil -->
+    <div class="video"><img src="img/operasi-1-1000.webp" alt="" loading="lazy"><div><div class="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><b data-t="vPh">Video profil RS akan tampil di sini</b><br><i class="ph" data-t="vPh2">menunggu link video dari RS</i></div></div>
   </div>
 </section>
 
-<section id="jadwal" class="alt">
-  <div class="wrap two">
-    <div>
-      <h2>Informasi layanan</h2>
-      <p style="color:var(--mute)">Untuk pasien <b>BPJS, umum & asuransi</b>.</p>
-      <!-- Sumber: poster "Informasi Layanan" RS, diterima 11 Des 2026 -->
-      <div class="jam">
-        <div class="row"><span>Senin – Jumat</span><b>08.00 – 17.00</b></div>
-        <div class="row"><span>Sabtu</span><b>08.00 – 12.00</b></div>
-        <div class="row"><span>UGD (Unit Gawat Darurat)</span><b>Senin – Minggu<br>24 Jam</b></div>
-        <div class="row tutup"><span>Minggu / Libur Nasional</span><b>Poliklinik Tutup</b></div>
-      </div>
-      <div class="jkn">
-        <div><b>Download Aplikasi Mobile JKN</b><span>Ambil antrean dari rumah tanpa harus menunggu!</span></div>
-        <div class="stores"><a href="https://play.google.com/store/search?q=Mobile%20JKN&c=apps" target="_blank" rel="noopener">Google Play</a><a href="https://apps.apple.com/id/app/mobile-jkn/id1237601115" target="_blank" rel="noopener">App Store</a></div>
-      </div>
-    </div>
-    <div>
-      <h2>Pembayaran</h2>
-      <p style="color:var(--mute)">Melayani pasien BPJS Kesehatan, umum, dan asuransi rekanan.</p>
-      <div class="pay"><span>BPJS Kesehatan</span><span>Umum / pribadi</span></div>
-      <h3 style="margin-top:20px">Asuransi rekanan</h3>
-      <div class="pay"><span>BRI Life</span><span>Nayaka</span><span>BPJS Ketenagakerjaan</span><span>PT KAI</span></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap" style="max-width:760px">
-    <div class="sec-head"><h2>Pertanyaan yang sering ditanyakan</h2></div>
-    <details><summary>Bagaimana cara buat janji?</summary><p>Cukup kirim WhatsApp ke <a href="#" data-wa="Halo RS Mata Mencirim 77, saya ingin membuat janji periksa mata.">0811-6207-177</a> dengan nama, keluhan, dan tanggal yang diinginkan. Admin akan membalas dengan jadwal dokter yang tersedia.</p></details>
-    <details><summary>Apakah menerima BPJS?</summary><p>Ya, RS Mata Mencirim 77 melayani pasien BPJS, umum, dan asuransi.</p></details>
-    <details><summary>Apakah dokter praktik setiap hari?</summary><p>Tiap dokter punya jadwal sendiri. Lihat bagian Jadwal dokter di atas, lalu konfirmasi lewat WhatsApp karena jadwal dapat berubah.</p></details>
-    <details><summary>Bisa datang kalau mata tiba-tiba sakit atau terkena bahan kimia?</summary><p>Segera bilas mata dengan air bersih yang mengalir dan langsung datang ke UGD kami, yang buka 24 jam setiap hari. Call center: (061) 4522886.</p></details>
-  </div>
-</section>
-
-<section id="lokasi" class="alt">
-  <div class="wrap two">
-    <div>
-      <h2>Lokasi & kontak</h2>
-      <ul class="contact">
-        <li><b>Alamat</b>Jl. Sei Mencirim No. 77, Babura, Kec. Medan Baru, Kota Medan, Sumatera Utara 20154</li>
-        <li><b>WhatsApp janji temu</b><a href="#" data-wa="Halo RS Mata Mencirim 77, saya ingin bertanya.">0811-6207-177</a></li>
-        <li><b>Call center</b><a href="tel:+62614522886">(061) 4522886</a></li>
-        <li><b>Instagram</b><a href="https://www.instagram.com/rsmatam77" target="_blank" rel="noopener">@rsmatam77</a></li>
-      </ul>
-      <div class="cta">
-        <a class="btn btn-wa" href="#" data-wa="Halo RS Mata Mencirim 77, saya ingin bertanya.">Chat WhatsApp</a>
-        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Jl.+Sei+Mencirim+No.+77+Medan+Baru" target="_blank" rel="noopener">Buka di Google Maps</a>
-      </div>
-    </div>
-    <div class="map"><iframe loading="lazy" title="Peta lokasi" src="https://www.google.com/maps?q=Jl.+Sei+Mencirim+No.+77,+Medan+Baru,+Medan&output=embed"></iframe></div>
-  </div>
-</section>
-
-<div class="band">
+<section class="blk" id="testimoni">
   <div class="wrap">
-    <h2>Sudah lama tidak periksa mata?</h2>
-    <p>Pemeriksaan rutin membantu mendeteksi masalah lebih awal. Buat janji hari ini.</p>
-    <a class="btn btn-wa" href="#" data-wa="Halo RS Mata Mencirim 77, saya ingin membuat janji periksa mata.">Buat Janji via WhatsApp</a>
+    <div class="sec-head"><h2 data-t="tTitle">Cerita pasien</h2><p data-t="tSub">Pengalaman pasien yang sudah berobat di RS Mata Mencirim 77.</p></div>
+    <div class="testi">
+      <div class="tcard"><div class="q">“</div><p><i class="ph" data-t="tPh">Tempat testimoni pasien. Isi dengan kutipan asli dari pasien yang sudah memberi izin.</i></p><b><i class="ph" data-t="tName">Nama pasien</i></b><small data-t="tSvc1">Pasien operasi katarak</small></div>
+      <div class="tcard"><div class="q">“</div><p><i class="ph" data-t="tPh">Tempat testimoni pasien. Isi dengan kutipan asli dari pasien yang sudah memberi izin.</i></p><b><i class="ph" data-t="tName">Nama pasien</i></b><small data-t="tSvc2">Pasien poli mata anak</small></div>
+      <div class="tcard"><div class="q">“</div><p><i class="ph" data-t="tPh">Tempat testimoni pasien. Isi dengan kutipan asli dari pasien yang sudah memberi izin.</i></p><b><i class="ph" data-t="tName">Nama pasien</i></b><small data-t="tSvc3">Pasien BPJS</small></div>
+    </div>
   </div>
-</div>
+</section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p>© 2026 RS Mata Mencirim 77</p>
-    <div class="izin"><b>Izin Operasional Rumah Sakit</b>
-      <span>No. <span class="nw">0213-SEHAT/2026</span></span>
-      <span>No. 400.7.22/0307/<wbr><span class="nw">S-SEHAT</span>/<wbr>DPMPTSP/MDN/3.3/11/2026</span>
-      <span>Tanggal 26 November 2026</span></div>
-    <p>Informasi di situs ini bersifat umum dan bukan pengganti pemeriksaan dokter.</p>
-    <p>Prototype dibuat oleh <a href="https://artuphay.github.io">artuphay</a>.</p>
+  <div class="wrap fgrid">
+    <div>
+      <p><b>Rumah Sakit Khusus Mata Mencirim Tujuh Tujuh</b><br>Jl. Sei Mencirim No. 77, Babura, Kec. Medan Baru, Kota Medan, Sumatera Utara 20154</p>
+      <p>WhatsApp <a href="#" data-wa="1">0811-6207-177</a> · Call Center <a href="tel:+62614522886">(061) 4522886</a> · <a href="https://www.instagram.com/rsmatam77" target="_blank" rel="noopener">@rsmatam77</a></p>
+      <p><a href="https://www.google.com/maps/search/?api=1&query=Jl.+Sei+Mencirim+No.+77+Medan+Baru" target="_blank" rel="noopener" data-t="maps">📍 Buka di Google Maps</a></p>
+    </div>
+    <div>
+      <div class="izin"><b data-t="izin">Izin Operasional Rumah Sakit</b>
+        <span>No. <span class="nw">0213-SEHAT/2026</span></span>
+        <span>No. 400.7.22/0307/<wbr><span class="nw">S-SEHAT</span>/<wbr>DPMPTSP/MDN/3.3/11/2026</span>
+        <span data-t="izinTgl">Tanggal 26 November 2026</span></div>
+      <p>© 2026 RS Mata Mencirim 77 · <span data-t="by">Prototype oleh</span> <a href="https://artuphay.github.io">artuphay</a></p>
+    </div>
   </div>
 </footer>
 
+<!-- Pop up -->
+<dialog class="pop" id="pop-layanan"><div class="pop-head"><h2 data-t="mLayanan">Layanan Kami</h2><button class="x" data-close aria-label="Tutup">×</button></div><div class="pop-body"><div class="svc" id="svc"></div></div></dialog>
 
+<dialog class="pop" id="pop-janji"><div class="pop-head"><h2 data-t="mJanji">Buat Janji</h2><button class="x" data-close aria-label="Tutup">×</button></div><div class="pop-body">
+  <ol class="steps">
+    <li><span><b data-t="s1">Kirim WhatsApp</b><span data-t="s1d">Tulis nama, keluhan, dan tanggal yang diinginkan.</span></span></li>
+    <li><span><b data-t="s2">Pilih jadwal</b><span data-t="s2d">Admin membalas dengan jadwal dokter yang tersedia.</span></span></li>
+    <li><span><b data-t="s3">Datang tepat waktu</b><span data-t="s3d">Bawa KTP, kartu BPJS/asuransi, dan kacamata lama bila ada.</span></span></li>
+    <li><span><b data-t="s4">Periksa</b><span data-t="s4d">Langsung ke pendaftaran dan sebutkan janji via WhatsApp.</span></span></li>
+  </ol>
+  <a class="btn btn-wa" style="width:100%" href="#" data-wa="1" data-t="ctaWa">Buat Janji via WhatsApp</a>
+  <p class="note" style="margin-top:12px;text-align:center"><span data-t="orCall">Atau telepon Call Center</span> <a href="tel:+62614522886">(061) 4522886</a></p>
+</div></dialog>
+
+<dialog class="pop" id="pop-jadwal"><div class="pop-head"><h2 data-t="mJadwal">Jadwal Dokter</h2><button class="x" data-close aria-label="Tutup">×</button></div><div class="pop-body">
+  <p class="note" data-t="jadwalNote">Pilih hari untuk melihat dokter yang praktik. Jadwal dapat berubah, jadi konfirmasi lewat WhatsApp sebelum datang.</p>
+  <div class="days" id="days" role="tablist"></div>
+  <div class="docs" id="docs"></div>
+</div></dialog>
+
+<dialog class="pop" id="pop-info"><div class="pop-head"><h2 data-t="mInfo">Informasi Layanan</h2><button class="x" data-close aria-label="Tutup">×</button></div><div class="pop-body">
+  <p class="note" data-t="infoNote">Untuk pasien BPJS, umum & asuransi.</p>
+  <div class="jam">
+    <div class="row"><span data-t="d15">Senin – Jumat</span><b>08.00 – 17.00</b></div>
+    <div class="row"><span data-t="d6">Sabtu</span><b>08.00 – 12.00</b></div>
+    <div class="row"><span data-t="ugd">UGD (Unit Gawat Darurat)</span><b data-t="ugdJam">Senin – Minggu<br>24 Jam</b></div>
+    <div class="row tutup"><span data-t="d7">Minggu / Libur Nasional</span><b data-t="tutup">Poliklinik Tutup</b></div>
+  </div>
+  <div class="jkn"><div><b data-t="jkn">Download Aplikasi Mobile JKN</b><span data-t="jknS">Ambil antrean dari rumah tanpa harus menunggu!</span></div><div><a href="https://play.google.com/store/search?q=Mobile%20JKN&c=apps" target="_blank" rel="noopener">Google Play</a><a href="https://apps.apple.com/id/app/mobile-jkn/id1237601115" target="_blank" rel="noopener">App Store</a></div></div>
+</div></dialog>
+
+<dialog class="pop" id="pop-bayar"><div class="pop-head"><h2 data-t="mBayar">Pembayaran</h2><button class="x" data-close aria-label="Tutup">×</button></div><div class="pop-body">
+  <div class="chips">
+    <div class="chip"><i>🏥</i><span>BPJS Kesehatan<small data-t="bpjsS">Peserta JKN-KIS</small></span></div>
+    <div class="chip"><i>👤</i><span><span data-t="umum">Umum / pribadi</span><small data-t="umumS">Pasien tanpa jaminan</small></span></div>
+    <div class="chip"><i>🛡️</i><span><span data-t="asr">Asuransi rekanan</span><small><a href="#" data-open="asuransi" data-t="lihatAsr">Lihat daftar asuransi →</a></small></span></div>
+  </div>
+  <p class="note just" style="margin-top:14px" data-t="bayarNote">Untuk informasi biaya dan paket pemeriksaan, hubungi kami lewat WhatsApp.</p>
+  <a class="btn btn-wa" style="width:100%" href="#" data-wa="1" data-t="tanyaBiaya">Tanya biaya via WhatsApp</a>
+</div></dialog>
+
+<dialog class="pop" id="pop-asuransi"><div class="pop-head"><h2 data-t="mAsuransi">Asuransi</h2><button class="x" data-close aria-label="Tutup">×</button></div><div class="pop-body">
+  <p class="note" data-t="asrNote">Asuransi dan perusahaan rekanan RS Mata Mencirim 77:</p>
+  <div class="chips">
+    <div class="chip"><i>✓</i>BRI Life</div>
+    <div class="chip"><i>✓</i>Nayaka</div>
+    <div class="chip"><i>✓</i>BPJS Ketenagakerjaan</div>
+    <div class="chip"><i>✓</i>PT KAI</div>
+  </div>
+</div></dialog>
 
 <script>
-// Jadwal dari gambar Jadwal Poliklinik Dokter terbaru RS (diterima 11 Des 2026)
-const H=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const WA_NUMBER='628116207177';
+const T={
+id:{proto:'Prototype oleh <b>artuphay</b> untuk RS Mata Mencirim 77',brandsub:'Rumah Sakit Khusus Mata',janji:'Buat Janji',kicker:'Jl. Sei Mencirim No. 77, Medan',
+welcome:'Selamat datang di Rumah Sakit Khusus Mata Mencirim Tujuh Tujuh',welcomeSub:'15 dokter spesialis dan subspesialis mata siap melayani pasien BPJS, umum, dan asuransi. UGD mata buka 24 jam.',
+ctaWa:'Buat Janji via WhatsApp',ctaJadwal:'Lihat Jadwal Dokter',teamCap:'Tim dokter spesialis mata RS Mata Mencirim 77',
+mLayanan:'Layanan Kami',mLayananS:'10 layanan mata',mJanji:'Buat Janji',mJanjiS:'Cukup lewat WhatsApp',mJadwal:'Jadwal Dokter',mJadwalS:'15 dokter, per hari',mInfo:'Informasi Layanan',mInfoS:'Jam buka & UGD 24 jam',mBayar:'Pembayaran',mBayarS:'BPJS, umum & asuransi',mAsuransi:'Asuransi',mAsuransiS:'Rekanan resmi',
+vTitle:'Video profil',vSub:'Kenali RS Mata Mencirim 77 lebih dekat.',vPh:'Video profil RS akan tampil di sini',vPh2:'menunggu link video dari RS',
+tTitle:'Cerita pasien',tSub:'Pengalaman pasien yang sudah berobat di RS Mata Mencirim 77.',tPh:'Tempat testimoni pasien. Isi dengan kutipan asli dari pasien yang sudah memberi izin.',tName:'Nama pasien',tSvc1:'Pasien operasi katarak',tSvc2:'Pasien poli mata anak',tSvc3:'Pasien BPJS',
+maps:'📍 Buka di Google Maps',izin:'Izin Operasional Rumah Sakit',izinTgl:'Tanggal 26 November 2026',by:'Prototype oleh',
+s1:'Kirim WhatsApp',s1d:'Tulis nama, keluhan, dan tanggal yang diinginkan.',s2:'Pilih jadwal',s2d:'Admin membalas dengan jadwal dokter yang tersedia.',s3:'Datang tepat waktu',s3d:'Bawa KTP, kartu BPJS/asuransi, dan kacamata lama bila ada.',s4:'Periksa',s4d:'Langsung ke pendaftaran dan sebutkan janji via WhatsApp.',orCall:'Atau telepon Call Center',
+jadwalNote:'Pilih hari untuk melihat dokter yang praktik. Jadwal dapat berubah, jadi konfirmasi lewat WhatsApp sebelum datang.',
+infoNote:'Untuk pasien BPJS, umum & asuransi.',d15:'Senin – Jumat',d6:'Sabtu',ugd:'UGD (Unit Gawat Darurat)',ugdJam:'Senin – Minggu<br>24 Jam',d7:'Minggu / Libur Nasional',tutup:'Poliklinik Tutup',jkn:'Download Aplikasi Mobile JKN',jknS:'Ambil antrean dari rumah tanpa harus menunggu!',
+bpjsS:'Peserta JKN-KIS',umum:'Umum / pribadi',umumS:'Pasien tanpa jaminan',asr:'Asuransi rekanan',lihatAsr:'Lihat daftar asuransi →',bayarNote:'Untuk informasi biaya dan paket pemeriksaan, hubungi kami lewat WhatsApp.',tanyaBiaya:'Tanya biaya via WhatsApp',asrNote:'Asuransi dan perusahaan rekanan RS Mata Mencirim 77:',
+all:'Semua',none:'Tidak ada jadwal poliklinik di hari ini. UGD tetap buka 24 jam.',waMsg:'Halo RS Mata Mencirim 77, saya ingin membuat janji periksa mata.'},
+en:{proto:'Prototype by <b>artuphay</b> for RS Mata Mencirim 77',brandsub:'Eye Specialty Hospital',janji:'Book',kicker:'Jl. Sei Mencirim No. 77, Medan',
+welcome:'Welcome to Mencirim Tujuh Tujuh Eye Specialty Hospital',welcomeSub:'15 ophthalmologists and eye subspecialists serving BPJS, self-pay, and insured patients. 24-hour eye emergency unit.',
+ctaWa:'Book via WhatsApp',ctaJadwal:'See Doctor Schedule',teamCap:'Our team of ophthalmologists',
+mLayanan:'Our Services',mLayananS:'10 eye services',mJanji:'Book an Appointment',mJanjiS:'Simply via WhatsApp',mJadwal:'Doctor Schedule',mJadwalS:'15 doctors, by day',mInfo:'Opening Hours',mInfoS:'Clinic hours & 24h ER',mBayar:'Payment',mBayarS:'BPJS, self-pay & insurance',mAsuransi:'Insurance',mAsuransiS:'Official partners',
+vTitle:'Profile video',vSub:'Get to know RS Mata Mencirim 77.',vPh:'The hospital profile video will appear here',vPh2:'waiting for the video link from the hospital',
+tTitle:'Patient stories',tSub:'Experiences from patients treated at RS Mata Mencirim 77.',tPh:'Patient testimonial placeholder. Fill with a real quote from a patient who has given permission.',tName:'Patient name',tSvc1:'Cataract surgery patient',tSvc2:'Pediatric eye patient',tSvc3:'BPJS patient',
+maps:'📍 Open in Google Maps',izin:'Hospital Operating License',izinTgl:'Dated 26 November 2026',by:'Prototype by',
+s1:'Send a WhatsApp',s1d:'Write your name, complaint, and preferred date.',s2:'Choose a time',s2d:'Our admin replies with available doctor schedules.',s3:'Arrive on time',s3d:'Bring your ID card, BPJS/insurance card, and old glasses if any.',s4:'Get examined',s4d:'Go to registration and mention your WhatsApp booking.',orCall:'Or call our Call Center',
+jadwalNote:'Choose a day to see which doctors are in clinic. Schedules may change, so please confirm via WhatsApp before visiting.',
+infoNote:'For BPJS, self-pay & insured patients.',d15:'Monday – Friday',d6:'Saturday',ugd:'Emergency Unit (ER)',ugdJam:'Monday – Sunday<br>24 Hours',d7:'Sunday / Public Holidays',tutup:'Clinic Closed',jkn:'Download the Mobile JKN App',jknS:'Get your queue number from home, no waiting!',
+bpjsS:'JKN-KIS members',umum:'Self-pay',umumS:'Patients without coverage',asr:'Partner insurance',lihatAsr:'See insurance list →',bayarNote:'For costs and check-up packages, please contact us via WhatsApp.',tanyaBiaya:'Ask about costs via WhatsApp',asrNote:'Insurance and corporate partners of RS Mata Mencirim 77:',
+all:'All',none:'No clinic schedule on this day. The emergency unit stays open 24 hours.',waMsg:'Hello RS Mata Mencirim 77, I would like to book an eye examination.'}};
+const DAYS={id:['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],en:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
+const SP={'Subspesialis Mata Anak & Strabismus':'Pediatric Ophthalmology & Strabismus','Subspesialis Glaukoma':'Glaucoma Subspecialist','Subspesialis Retina':'Retina Subspecialist','Subspesialis Kornea, Lensa & Bedah Refraktif':'Cornea, Lens & Refractive Surgery','Subspesialis Rekonstruksi, Okuloplasti & Onkologi':'Reconstruction, Oculoplasty & Oncology','Spesialis Mata':'Ophthalmologist'};
+// Jadwal dari gambar Jadwal Poliklinik Dokter terbaru RS (11 Des 2026)
+const H=DAYS.id;
 const D=[
 ['Dr. dr. Aryani Atiyatul Amra, M.Ked(Oph), Sp.M(K)','Subspesialis Mata Anak & Strabismus',{Senin:'13.30–16.00',Rabu:'13.30–16.00',Kamis:'09.00–11.30'},'aryani'],
 ['dr. Emir El Newi, Sp.M','Subspesialis Glaukoma',{Senin:'16.00–18.00',Selasa:'10.00–12.00',Rabu:'10.00–12.00',Kamis:'16.00–16.30',Jumat:'10.00–12.00',Sabtu:'10.00–12.00'},'emir'],
@@ -311,33 +308,48 @@ const D=[
 ['dr. Muhammad Mubarak Hazazi, M.Ked(Oph), Sp.M','Spesialis Mata',{Senin:'08.00–17.00',Selasa:'08.00–17.00',Rabu:'08.00–17.00',Kamis:'08.00–17.00',Jumat:'08.00–17.00',Sabtu:'08.00–12.00'},'mubarak'],
 ['dr. M. Fariz Khibran, Sp.M','Spesialis Mata',{Rabu:'08.00–10.30',Kamis:'08.00–10.30',Sabtu:'08.00–12.00'},'khibran'],
 ];
-const ini=n=>n.replace(/^(Dr\. )?dr\. /,'').split(/[ ,]/).filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('');
-let pick=H[(new Date().getDay()+6)%7]||'Semua';if(new Date().getDay()===0)pick='Semua';
+// 10 layanan resmi dari RS
+const S=[
+['konsultasi','Konsultasi Dokter Spesialis & Subspesialis','Konsultasi bersama dokter spesialis dan subspesialis untuk penanganan yang tepat, menyeluruh, dan profesional.','Specialist & Subspecialist Consultation','Consultation with specialist and subspecialist doctors for accurate, thorough, and professional care.'],
+['visus','Pemeriksaan Visus Mata (Cek Mata, Buta Warna, dll)','Pemeriksaan visus mata untuk mengecek ketajaman penglihatan, buta warna, dan kelainan mata lainnya.','Visual Acuity Test (Eye Check, Color Blindness, etc.)','Checks sharpness of vision, color blindness, and other eye disorders.'],
+['katarak','Operasi Katarak Metode Phacoemulsifikasi','Operasi katarak dengan metode phacoemulsifikasi yang modern, cepat, tanpa suntik, tanpa jahitan, dan tanpa perlu rawat inap untuk mengembalikan kejernihan penglihatan.','Phacoemulsification Cataract Surgery','Modern, fast cataract surgery with no injection, no stitches, and no overnight stay, to restore clear vision.'],
+['retina','Pemeriksaan Saraf Mata (Retina)','Pemeriksaan saraf mata (retina) untuk mendeteksi gangguan pada retina dan memastikan kesehatan penglihatan Anda secara menyeluruh.','Retina Examination','Examines the retina to detect retinal disorders and ensure your overall eye health.'],
+['vitreo','Operasi Saraf Mata Vitreo Retina','Tindakan operasi vitreo retina untuk menangani gangguan pada saraf dan retina mata secara tepat, memulihkan fungsi penglihatan.','Vitreoretinal Surgery','Surgery to treat disorders of the retina and restore visual function.'],
+['glaukoma','Pemeriksaan Tekanan Bola Mata (Glaukoma)','Pemeriksaan tekanan bola mata untuk mendeteksi dan mencegah penyakit glaukoma sejak dini.','Eye Pressure Test (Glaucoma)','Measures eye pressure to detect and prevent glaucoma early.'],
+['tumor','Pemeriksaan Tumor Mata','Pemeriksaan tumor mata untuk mendeteksi adanya benjolan atau kelainan pada jaringan mata secara dini dan akurat.','Eye Tumor Examination','Detects lumps or abnormalities in eye tissue early and accurately.'],
+['anak','Pelayanan Kesehatan Mata Anak','Layanan kesehatan mata khusus anak untuk mendeteksi dan menangani gangguan penglihatan sejak dini dengan pendekatan ramah anak.','Pediatric Eye Care','Eye care for children to detect and treat vision problems early, in a child-friendly way.'],
+['strabismus','Pengobatan Strabismus (Mata Juling)','Layanan pengobatan strabismus (mata juling) untuk memperbaiki posisi mata dan meningkatkan kualitas penglihatan secara optimal.','Strabismus (Crossed Eyes) Treatment','Treatment to correct eye alignment and improve the quality of vision.'],
+['kornea','Operasi Cangkok Kornea','Tindakan operasi cangkok kornea untuk mengganti kornea yang rusak dan memulihkan kejernihan serta fungsi penglihatan.','Corneal Transplant Surgery','Surgery to replace a damaged cornea and restore clarity and vision.'],
+];
+let L=localStorage.getItem('m77lang')||'id';
+const t=k=>T[L][k];
+let pick=(()=>{const d=new Date().getDay();return d===0?'all':H[d-1]})();
+document.getElementById('team').innerHTML=D.map(d=>`<img src="img/${d[3]}.jpg" alt="${d[0]}" title="${d[0]}" width="74" height="74">`).join('');
 function drawDocs(){
-  document.getElementById('days').innerHTML=['Semua',...H].map(h=>`<button role="tab" aria-selected="${h===pick}" data-day="${h}">${h}</button>`).join('');
-  const list=D.filter(d=>pick==='Semua'||d[2][pick]);
-  document.getElementById('docs').innerHTML=list.length?list.map(([n,sp,j,f])=>`<div class="dk"><img class="av" src="img/${f}.jpg" alt="Foto ${n}" width="72" height="72" loading="lazy"><div><h3>${n}</h3><p class="sp">${sp}</p><ul>${H.filter(h=>j[h]).map(h=>`<li class="${h===pick?'on':''}"><b>${h}</b> ${j[h]}</li>`).join('')}</ul></div></div>`).join(''):'<p class="empty">Tidak ada jadwal poliklinik di hari ini. UGD tetap buka 24 jam.</p>';
+  const dn=DAYS[L];
+  document.getElementById('days').innerHTML=['all',...H].map((h,i)=>`<button role="tab" aria-selected="${h===pick}" data-day="${h}">${i?dn[i-1]:t('all')}</button>`).join('');
+  const list=D.filter(d=>pick==='all'||d[2][pick]);
+  document.getElementById('docs').innerHTML=list.length?list.map(([n,sp,j,f])=>`<div class="dk"><img class="av" src="img/${f}.jpg" alt="" width="60" height="60" loading="lazy"><div><h3>${n}</h3><p class="sp">${L==='en'?SP[sp]:sp}</p><ul>${H.filter(h=>j[h]).map(h=>`<li class="${h===pick?'on':''}"><b>${dn[H.indexOf(h)]}</b> ${j[h]}</li>`).join('')}</ul></div></div>`).join(''):`<p class="note">${t('none')}</p>`;
 }
+function drawSvc(){document.getElementById('svc').innerHTML=S.map(s=>`<article><img src="img/ik-${s[0]}.webp" alt="" width="64" height="64" loading="lazy"><div><h3>${L==='en'?s[3]:s[1]}</h3><p class="just">${L==='en'?s[4]:s[2]}</p></div></article>`).join('')}
+function apply(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[L][e.dataset.t];if(v!==undefined)e.innerHTML=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+  document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(t('waMsg'));a.target='_blank';a.rel='noopener'});
+  document.querySelectorAll('[data-close]').forEach(b=>b.setAttribute('aria-label',L==='en'?'Close':'Tutup'));
+  drawDocs();drawSvc();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.lang;try{localStorage.setItem('m77lang',L)}catch(e){}apply()});
 document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.dataset.day;drawDocs()}});
-drawDocs();
-// WhatsApp RS dari bio Instagram @rsmatam77
-const WA_NUMBER='628116207177';
-document.querySelectorAll('[data-wa]').forEach(a=>{
-  a.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(a.dataset.wa);
-  a.target='_blank';a.rel='noopener';
+// Pop up
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]');
+  if(o){e.preventDefault();document.querySelectorAll('dialog[open]').forEach(d=>d.close());const d=document.getElementById('pop-'+o.dataset.open);d.showModal();d.querySelector('.pop-body').scrollTop=0;return}
+  if(e.target.closest('[data-close]'))e.target.closest('dialog').close();
+  else if(e.target.tagName==='DIALOG')e.target.close();
 });
-
-
-// Foto latar hero: geser otomatis, panah, titik, dan swipe
-(()=>{const hero=document.querySelector('.hero'),sl=[...document.querySelectorAll('#slides .slide')],dots=document.getElementById('dots');let k=0,t;
-const go=n=>{sl[k].classList.remove('on');k=(n+sl.length)%sl.length;sl[k].classList.add('on');[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===k))};
-const start=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(k+1),5000)};
-const step=d=>{go(k+d);start()};
-sl.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Foto '+(i+1));b.setAttribute('aria-current',i===0);b.onclick=()=>{go(i);start()};dots.appendChild(b)});
-document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
-let x0=null,y0=0;hero.addEventListener('touchstart',e=>{if(e.target.closest('a,button'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-hero.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)});
-start();})();
+apply();
 </script>
 </body>
 </html>
