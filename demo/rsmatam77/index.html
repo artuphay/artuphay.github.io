@@ -122,6 +122,11 @@ dialog.pop::backdrop{background:rgba(0,30,45,.55);backdrop-filter:blur(2px)}
 @media(max-width:520px){.chips{grid-template-columns:1fr}}
 .chip{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;font-weight:600;color:var(--navy2)}
 .chip i{font-style:normal;width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;flex:none}
+.chip-logo{flex-direction:column;align-items:flex-start;gap:8px}.chip-logo img{height:42px;width:auto;max-width:100%}
+.asr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.asr-card{border:1px solid var(--line);border-radius:14px;padding:18px 14px 12px;text-align:center;font-weight:600;color:var(--navy2);font-size:.9rem}
+.asr-card img{display:block;height:56px;width:100%;object-fit:contain;margin:0 auto 12px}
+@media(max-width:400px){.asr-card img{height:44px}}
 .chip small{display:block;color:var(--mute);font-weight:500}
 .note{color:var(--mute);font-size:.88rem}
 .contact{display:grid;gap:8px;margin-top:14px}
@@ -275,7 +280,7 @@ dialog.pop[open]{display:flex;flex-direction:column;overflow:hidden}
 
 <dialog class="pop" id="pop-bayar"><div class="pop-head"><h2 data-t="mBayar">Pembayaran</h2><button class="x" data-close aria-label="Tutup">×</button></div><div class="pop-body">
   <div class="chips">
-    <div class="chip"><i>🏥</i><span>BPJS Kesehatan<small data-t="bpjsS">Peserta JKN-KIS</small></span></div>
+    <div class="chip chip-logo"><img src="img/asr-bpjs-kesehatan.webp" alt="BPJS Kesehatan" width="777" height="120"><small data-t="bpjsS">Peserta JKN-KIS</small></div>
     <div class="chip"><i>👤</i><span><span data-t="umum">Umum / pribadi</span><small data-t="umumS">Pasien tanpa jaminan</small></span></div>
     <div class="chip"><i>🛡️</i><span><span data-t="asr">Asuransi rekanan</span><small><a href="#" data-open="asuransi" data-t="lihatAsr">Lihat daftar asuransi →</a></small></span></div>
   </div>
@@ -285,11 +290,11 @@ dialog.pop[open]{display:flex;flex-direction:column;overflow:hidden}
 
 <dialog class="pop" id="pop-asuransi"><div class="pop-head"><h2 data-t="mAsuransi">Asuransi</h2><button class="x" data-close aria-label="Tutup">×</button></div><div class="pop-body">
   <p class="note" data-t="asrNote">Asuransi dan perusahaan rekanan RS Mata Mencirim 77:</p>
-  <div class="chips">
-    <div class="chip"><i>✓</i>BRI Life</div>
-    <div class="chip"><i>✓</i>Nayaka</div>
-    <div class="chip"><i>✓</i>BPJS Ketenagakerjaan</div>
-    <div class="chip"><i>✓</i>PT KAI</div>
+  <div class="asr-grid">
+    <div class="asr-card"><img src="img/asr-brilife.webp" alt="" width="267" height="120" loading="lazy">BRI Life</div>
+    <div class="asr-card"><img src="img/asr-nayaka.webp" alt="" width="482" height="120" loading="lazy">Nayaka Era Husada</div>
+    <div class="asr-card"><img src="img/asr-bpjstk.webp" alt="" width="524" height="120" loading="lazy">BPJS Ketenagakerjaan</div>
+    <div class="asr-card"><img src="img/asr-kai.webp" alt="" width="285" height="120" loading="lazy">PT KAI</div>
   </div>
 </div></dialog>
 
