@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prototype RS Mata Mencirim 77</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="img/logo.png">
@@ -82,13 +82,13 @@ footer b{color:#fff}
 .izin .nw{white-space:nowrap}
 
 /* Pop up */
-dialog.pop{border:0;padding:0;border-radius:20px;width:min(760px,calc(100% - 24px));max-height:88vh;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog.pop{border:0;padding:0;border-radius:20px;width:min(760px,calc(100% - 24px));max-height:88vh;max-height:88dvh;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 dialog.pop::backdrop{background:rgba(0,30,45,.55);backdrop-filter:blur(2px)}
 .pop-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:var(--navy);color:#fff}
 .pop-head h2{margin:0;font-size:1.25rem}
 .x{border:0;background:rgba(255,255,255,.18);color:#fff;width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
 .pop-body{padding:18px}
-@media(max-width:600px){dialog.pop{width:100%;max-width:100%;max-height:92vh;margin:auto 0 0;border-radius:20px 20px 0 0}}
+@media(max-width:600px){dialog.pop{position:fixed;inset:auto 0 0 0;margin:0;width:100%;max-width:100%;max-height:85vh;max-height:85dvh;border-radius:20px 20px 0 0}dialog.pop .pop-body{padding-bottom:calc(28px + env(safe-area-inset-bottom))}}
 .svc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:600px){.svc{grid-template-columns:1fr}}
 .svc article{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px}
@@ -123,7 +123,7 @@ dialog.pop::backdrop{background:rgba(0,30,45,.55);backdrop-filter:blur(2px)}
 @media(max-width:520px){.chips{grid-template-columns:1fr}}
 .chip{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;font-weight:600;color:var(--navy2)}
 .chip i{font-style:normal;width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;flex:none}
-.chip-logo{flex-direction:column;align-items:flex-start;gap:8px}.chip-logo img{height:42px;width:auto;max-width:100%}
+.chip-logo{flex-direction:column;align-items:flex-start;gap:8px}.chip-logo img{height:30px;width:auto;max-width:100%}
 .asr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .asr-card{border:1px solid var(--line);border-radius:14px;padding:18px 14px 12px;text-align:center;font-weight:600;color:var(--navy2);font-size:.9rem}
 .asr-card img{display:block;height:56px;width:100%;object-fit:contain;margin:0 auto 12px}
@@ -133,7 +133,7 @@ dialog.pop::backdrop{background:rgba(0,30,45,.55);backdrop-filter:blur(2px)}
 .contact{display:grid;gap:8px;margin-top:14px}
 dialog.pop[open]{display:flex;flex-direction:column;overflow:hidden}
 .pop-head{flex:none}
-.pop-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px 24px;scrollbar-width:thin;scrollbar-color:#9cc9cf transparent;scrollbar-gutter:stable}
+.pop-body{flex:0 1 auto;min-height:0;-webkit-overflow-scrolling:touch;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px 24px;scrollbar-width:thin;scrollbar-color:#9cc9cf transparent;scrollbar-gutter:stable}
 .pop-body::-webkit-scrollbar{width:8px}
 .pop-body::-webkit-scrollbar-track{background:transparent;margin:8px 0 14px}
 .pop-body::-webkit-scrollbar-thumb{background:#9cc9cf;border-radius:8px;border:2px solid #fff}
