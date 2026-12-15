@@ -51,9 +51,14 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdro
 
 /* Menu ringkas */
 .menu-sec{padding:36px 0 20px}
-.promos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:760px){.promos{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.promos{grid-template-columns:1fr}}
+.promos{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 8px;margin:0 -2px}
+.promos::-webkit-scrollbar{display:none}
+.promos>.pcard{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start}
+@media(max-width:760px){.promos{margin:0 -20px;padding:4px 20px 8px;scroll-padding:0 20px}.promos>.pcard{flex-basis:46%}}
+@media(max-width:520px){.promos>.pcard{flex-basis:80%}}
+.pdots{display:none;justify-content:center;gap:8px;margin-top:12px}
+.pdots i{width:8px;height:8px;border-radius:50%;background:#c4dde1;transition:.2s}.pdots i.on{background:var(--teal);width:22px;border-radius:5px}
+@media(max-width:760px){.pdots{display:flex}}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;box-shadow:0 4px 14px rgba(0,81,108,.06);transition:.2s}
 .pcard:hover{border-color:var(--teal);transform:translateY(-2px)}
 .pcard img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;display:block;background:var(--mint)}
@@ -232,6 +237,7 @@ dialog.pop[open]{display:flex;flex-direction:column;overflow:hidden}
   <div class="wrap">
     <div class="sec-head"><h2 data-t="prTitle">Promo berlangsung</h2><p data-t="prSub">Penawaran khusus yang sedang berjalan di RS Mata Mencirim 77.</p></div>
     <div class="promos" id="promos"></div>
+    <div class="pdots" id="pdots" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -429,8 +435,9 @@ const P=[
  note:IT('Protesa (mata palsu) agar tampil lebih alami dan percaya diri.','An ocular prosthesis (artificial eye) for a more natural look and confidence.'),
  pk:[{n:IT('Protesa mata','Ocular prosthesis'),d:IT('Harga per buah','Price per piece'),p:'Rp800 rb',i:[IT('Meningkatkan kualitas hidup','Improves quality of life'),IT('Tampilan alami','Natural appearance'),IT('Aman dan nyaman','Safe and comfortable'),IT('Dibuat oleh tenaga ahli','Made by experts')]}]}
 ];
-function drawPromos(){document.getElementById('promos').innerHTML=P.map((x,i)=>`<button class="pcard" data-promo="${i}"><img src="img/${x.img}-sm.webp" alt="${x.t[L]}" width="480" height="600" loading="lazy"><span class="pc"><h3>${x.t[L]}</h3><span class="from">${t('prFrom')} <b>${x.from}</b>${x.unit?x.unit[L]:''}</span><span class="more">${t('prMore')}</span></span></button>`).join('')}
+function drawPromos(){document.getElementById('pdots').innerHTML=P.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');document.getElementById('promos').innerHTML=P.map((x,i)=>`<button class="pcard" data-promo="${i}"><img src="img/${x.img}-sm.webp" alt="${x.t[L]}" width="480" height="600" loading="lazy"><span class="pc"><h3>${x.t[L]}</h3><span class="from">${t('prFrom')} <b>${x.from}</b>${x.unit?x.unit[L]:''}</span><span class="more">${t('prMore')}</span></span></button>`).join('')}
 let curPromo=null;
+document.getElementById('promos').addEventListener('scroll',e=>{const el=e.target,c=el.children,w=c[0].offsetWidth+16,i=Math.round(el.scrollLeft/w);document.querySelectorAll('#pdots i').forEach((d,j)=>d.classList.toggle('on',j===Math.min(i,c.length-1)))},{passive:true});
 function drawPromo(){if(curPromo===null)return;const x=P[curPromo];document.getElementById('pr-h').textContent=x.t[L];
  document.getElementById('pr-body').innerHTML=`<img class="pr-img" src="img/${x.img}.webp" alt="${x.t[L]}" loading="lazy">${x.note?`<p class="pr-note just">${x.note[L]}</p>`:''}${x.pk.map(k=>`<div class="pr-pk"><h4><span>${k.n[L]}</span><b>${k.p}</b></h4><small>${k.d[L]}</small><ul>${k.i.map(v=>`<li>${v[L]}</li>`).join('')}</ul></div>`).join('')}<a class="btn btn-wa" style="width:100%;margin-top:6px" target="_blank" rel="noopener" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t('prMsg')+x.t[L]+'.')}">${t('prWa')}</a>`}
 function drawSvc(){document.getElementById('svc').innerHTML=S.map(s=>`<article><img src="img/ik-${s[0]}.webp?v=1215c" alt="" width="64" height="64" loading="lazy"><div><h3>${L==='en'?s[3]:s[1]}</h3><p class="just">${L==='en'?s[4]:s[2]}</p></div></article>`).join('')}
