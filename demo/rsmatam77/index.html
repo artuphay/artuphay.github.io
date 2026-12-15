@@ -422,18 +422,18 @@ const KS={id:'Konsultasi Dokter Spesialis/Subspesialis Mata',en:'Specialist/subs
 const IT=(id,en)=>({id,en});
 const V=IT('Visus','Visual acuity'),AR=IT('Auto Refraksi','Auto refraction'),NCT=IT('NCT (Non Contact Tonometri)','NCT (non-contact tonometry)'),SL=IT('Slit Lamp','Slit lamp'),AD=IT('Admin','Admin'),FU=IT('Funduscopy','Funduscopy');
 const P=[
-{k:'checkup',img:'promo-checkup',t:IT('End Year Eye Check Up Deals','End Year Eye Check Up Deals'),from:'Rp225 rb',
- pk:[{n:IT('Katarak','Cataract'),d:IT('Lensa mata keruh','Cloudy lens'),p:'Rp225 rb',i:[KS,V,AR,NCT,SL,IT('Ophthalmoscopy','Ophthalmoscopy'),AD]},
-     {n:IT('Glaukoma','Glaucoma'),d:IT('Tekanan bola mata tinggi','High eye pressure'),p:'Rp625 rb',i:[KS,V,AR,NCT,SL,FU,IT('OCT Papil','OCT optic disc'),AD]},
-     {n:IT('Retina','Retina'),d:IT('Saraf mata','Retina and optic nerve'),p:'Rp625 rb',i:[KS,V,AR,NCT,SL,FU,IT('Foto Retina','Retinal photo')]},
-     {n:IT('Basic','Basic'),d:IT('Pemeriksaan mata umum','General eye exam'),p:'Rp225 rb',i:[IT('Konsultasi Dokter Spesialis Mata','Ophthalmologist consultation'),V,AR,NCT,SL,AD]}]},
+{k:'checkup',img:'promo-checkup',t:IT('End Year Eye Check Up Deals','End Year Eye Check Up Deals'),from:'Rp225.000',
+ pk:[{n:IT('Katarak','Cataract'),d:IT('Lensa mata keruh','Cloudy lens'),p:'Rp225.000',i:[KS,V,AR,NCT,SL,IT('Ophthalmoscopy','Ophthalmoscopy'),AD]},
+     {n:IT('Glaukoma','Glaucoma'),d:IT('Tekanan bola mata tinggi','High eye pressure'),p:'Rp625.000',i:[KS,V,AR,NCT,SL,FU,IT('OCT Papil','OCT optic disc'),AD]},
+     {n:IT('Retina','Retina'),d:IT('Saraf mata','Retina and optic nerve'),p:'Rp625.000',i:[KS,V,AR,NCT,SL,FU,IT('Foto Retina','Retinal photo')]},
+     {n:IT('Basic','Basic'),d:IT('Pemeriksaan mata umum','General eye exam'),p:'Rp225.000',i:[IT('Konsultasi Dokter Spesialis Mata','Ophthalmologist consultation'),V,AR,NCT,SL,AD]}]},
 {k:'katarak',img:'promo-katarak',t:IT('Operasi Katarak Fakoemulsifikasi','Phaco Cataract Surgery'),from:'Rp7.500.000',unit:IT('/mata','/eye'),
  note:IT('Cepat, tanpa suntik, tanpa jahitan, tanpa rawat inap. Semua paket memakai lensa lipat (foldable) dan anti silau. Konsultasikan dengan dokter spesialis mata untuk memilih lensa (IOL) yang paling sesuai dengan kondisi mata Anda.','Fast, no injection, no stitches, no overnight stay. All packages use foldable, anti-glare lenses. Consult an ophthalmologist to choose the lens (IOL) that best suits your eyes.'),
  pk:[['Paket 1 (Aspheric)','Hydrophilic Monofocal','Rp7.500.000',0],['Paket 2 (Alcon)','Hydrophilic Monofocal','Rp10.000.000',0],['Paket 3 (Alcon)','Hydrophobic Monofocal','Rp12.000.000',0],['Paket 4 (J&J)','Monofocal Intermediate','Rp15.000.000',1],['Paket 5 (EDOF)','EDOF Intermediate','Rp23.000.000',1],['Paket 6 (EDOF)','Asymmetric Multifocal','Rp30.000.000',2],['Paket 7 (Alcon)','Multifocal Toric','Rp35.000.000',2]]
   .map(([a,b,c,r])=>({n:IT(a,a.replace('Paket','Package')),d:IT(b,b),p:c,i:[[IT('Penglihatan jauh jernih','Clear distance vision')],[IT('Penglihatan jauh & menengah','Distance & intermediate vision')],[IT('Penglihatan jauh, menengah & dekat','Distance, intermediate & near vision')]][r]}))},
-{k:'protesa',img:'promo-protesa',t:IT('Promo Protesa Mata','Ocular Prosthesis Promo'),from:'Rp800 rb',unit:IT('/pcs','/pc'),
+{k:'protesa',img:'promo-protesa',t:IT('Promo Protesa Mata','Ocular Prosthesis Promo'),from:'Rp800.000',unit:IT('/pcs','/pc'),
  note:IT('Protesa (mata palsu) agar tampil lebih alami dan percaya diri.','An ocular prosthesis (artificial eye) for a more natural look and confidence.'),
- pk:[{n:IT('Protesa mata','Ocular prosthesis'),d:IT('Harga per buah','Price per piece'),p:'Rp800 rb',i:[IT('Meningkatkan kualitas hidup','Improves quality of life'),IT('Tampilan alami','Natural appearance'),IT('Aman dan nyaman','Safe and comfortable'),IT('Dibuat oleh tenaga ahli','Made by experts')]}]}
+ pk:[{n:IT('Protesa mata','Ocular prosthesis'),d:IT('Harga per buah','Price per piece'),p:'Rp800.000',i:[IT('Meningkatkan kualitas hidup','Improves quality of life'),IT('Tampilan alami','Natural appearance'),IT('Aman dan nyaman','Safe and comfortable'),IT('Dibuat oleh tenaga ahli','Made by experts')]}]}
 ];
 function drawPromos(){document.getElementById('pdots').innerHTML=P.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');document.getElementById('promos').innerHTML=P.map((x,i)=>`<button class="pcard" data-promo="${i}"><img src="img/${x.img}-sm.webp" alt="${x.t[L]}" width="480" height="600" loading="lazy"><span class="pc"><h3>${x.t[L]}</h3><span class="from">${t('prFrom')} <b>${x.from}</b>${x.unit?x.unit[L]:''}</span><span class="more">${t('prMore')}</span></span></button>`).join('')}
 let curPromo=null;
