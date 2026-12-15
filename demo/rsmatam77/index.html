@@ -365,19 +365,19 @@ const S=[
 let L=localStorage.getItem('m77lang')||'id';
 const t=k=>T[L][k];
 let pick=(()=>{const d=new Date().getDay();return d===0?'all':H[d-1]})();
-document.getElementById('team').innerHTML=D.map((d,i)=>`<img src="img/${d[3]}.jpg" alt="${d[0]}" title="${d[0]}" width="74" height="74" data-doc="${i}" role="button" tabindex="0">`).join('');
+document.getElementById('team').innerHTML=D.map((d,i)=>`<img src="img/${d[3]}.jpg?v=1215" alt="${d[0]}" title="${d[0]}" width="74" height="74" data-doc="${i}" role="button" tabindex="0">`).join('');
 function drawDocs(){
   const dn=DAYS[L];
   document.getElementById('days').innerHTML=['all',...H].map((h,i)=>`<button role="tab" aria-selected="${h===pick}" data-day="${h}">${i?dn[i-1]:t('all')}</button>`).join('');
   const list=D.filter(d=>pick==='all'||d[2][pick]);
-  document.getElementById('docs').innerHTML=list.length?list.map(([n,sp,j,f])=>`<div class="dk" data-doc="${D.findIndex(x=>x[0]===n)}" data-from="jadwal" role="button" tabindex="0"><img class="av" src="img/${f}.jpg" alt="" width="60" height="60" loading="lazy"><div><h3>${n}</h3><p class="sp">${L==='en'?SP[sp]:sp}</p><ul>${H.filter(h=>j[h]).map(h=>`<li class="${h===pick?'on':''}"><b>${dn[H.indexOf(h)]}</b> ${j[h]}</li>`).join('')}</ul><span class="more">${t('ddMore')}</span></div></div>`).join(''):`<p class="note">${t('none')}</p>`;
+  document.getElementById('docs').innerHTML=list.length?list.map(([n,sp,j,f])=>`<div class="dk" data-doc="${D.findIndex(x=>x[0]===n)}" data-from="jadwal" role="button" tabindex="0"><img class="av" src="img/${f}.jpg?v=1215" alt="" width="60" height="60" loading="lazy"><div><h3>${n}</h3><p class="sp">${L==='en'?SP[sp]:sp}</p><ul>${H.filter(h=>j[h]).map(h=>`<li class="${h===pick?'on':''}"><b>${dn[H.indexOf(h)]}</b> ${j[h]}</li>`).join('')}</ul><span class="more">${t('ddMore')}</span></div></div>`).join(''):`<p class="note">${t('none')}</p>`;
 }
 let curDoc=null,docFrom=null;
 function drawDoc(){
   if(curDoc===null)return;
   const [n,sp,j,f]=D[curDoc],dn=DAYS[L],today=H[new Date().getDay()-1];
   const sub=sp.startsWith('Subspesialis')?(L==='en'?SP[sp]+' (subspecialist)':sp):'';
-  document.getElementById('dd').innerHTML=`<div class="dd-hero"><img src="img/${f}.jpg" alt="${n}" width="240" height="240"></div>
+  document.getElementById('dd').innerHTML=`<div class="dd-hero"><img src="img/${f}.jpg?v=1215" alt="${n}" width="240" height="240"></div>
   <div class="dd-info"><h3>${n}</h3><p class="sp1">${/Sp\.M\(K\)/.test(n)?t('ddK'):t('ddSp')}</p>${sub?`<p class="sp2">${sub}</p>`:''}</div>
   <div class="dd-jadwal"><h4>${t('ddJadwal')}</h4><table>${H.map((h,i)=>j[h]?`<tr class="${h===today?'today':''}"><td>${dn[i]}</td><td>${j[h]}</td></tr>`:'').join('')}</table></div>
   <p class="dd-note">${t('ddNote')}</p>
