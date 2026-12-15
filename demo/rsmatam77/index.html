@@ -385,7 +385,7 @@ function drawDoc(){
 }
 function openDoc(i,from){curDoc=+i;docFrom=from||null;drawDoc();document.querySelectorAll('dialog[open]').forEach(d=>d.close());const d=document.getElementById('pop-dokter');d.showModal();d.querySelector('.pop-body').scrollTop=0}
 document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('[data-doc]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDoc(el.dataset.doc,el.dataset.from)}});
-function drawSvc(){document.getElementById('svc').innerHTML=S.map(s=>`<article><img src="img/ik-${s[0]}.webp" alt="" width="64" height="64" loading="lazy"><div><h3>${L==='en'?s[3]:s[1]}</h3><p class="just">${L==='en'?s[4]:s[2]}</p></div></article>`).join('')}
+function drawSvc(){document.getElementById('svc').innerHTML=S.map(s=>`<article><img src="img/ik-${s[0]}.webp?v=1215b" alt="" width="64" height="64" loading="lazy"><div><h3>${L==='en'?s[3]:s[1]}</h3><p class="just">${L==='en'?s[4]:s[2]}</p></div></article>`).join('')}
 function apply(){
   document.documentElement.lang=L;
   document.querySelectorAll('[data-t]').forEach(e=>{const v=T[L][e.dataset.t];if(v!==undefined)e.innerHTML=v});
