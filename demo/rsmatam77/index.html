@@ -97,7 +97,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdro
 .fas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:480px){.fas{grid-template-columns:1fr}}
 .fas figure{margin:0}.fas img,.fas .ph2{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;display:block;background:var(--mint)}
-.fas .ph2{display:grid;place-items:center;color:#5f8f97;font-size:.85rem;border:2px dashed #b8dde1;text-align:center;padding:10px}
+.fas .ph2{display:grid;place-items:center;color:var(--navy2);font-weight:600;font-size:.95rem;border:2px dashed #b8dde1;text-align:center;padding:10px}
 .fas figcaption{font-size:.84rem;color:var(--navy2);font-weight:600;margin-top:6px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr);gap:10px}}
@@ -508,7 +508,7 @@ function drawCentres(){document.getElementById('ctiles').innerHTML=C.map((c,i)=>
 let curC=null;
 function drawCentre(){if(curC===null)return;const c=C[curC];document.getElementById('c-h').textContent=c.n;let h='';
  if(c.k==='csr'){h=CSR.map(x=>`<div class="c-csr"><h4>${x.t[L]}</h4><p>${x.p[L]}</p>${x.v?'<video src="img/baksos-pln.mp4" poster="img/baksos-pln.jpg" controls playsinline preload="none" width="720" height="1280"></video>':''}</div>`).join('')}
- else if(c.k==='facility'){h=`<div class="fas">${FAS.map(([f,cap])=>`<figure>${f?`<img src="img/${f}.webp" alt="${cap[L]}" loading="lazy" width="1000" height="666">`:`<div class="ph2">${t('cSoon')}</div>`}<figcaption>${cap[L]}</figcaption></figure>`).join('')}</div>`}
+ else if(c.k==='facility'){h=`<div class="fas">${FAS.map(([f,cap])=>`<figure>${f?`<img src="img/${f}.webp" alt="${cap[L]}" loading="lazy" width="1000" height="666">`:`<div class="ph2">${cap[L]}</div>`}${f?`<figcaption>${cap[L]}</figcaption>`:''}</figure>`).join('')}</div>`}
  else{h=`<p class="just" style="margin-top:0">${c.d[L]}</p><div class="c-h">${t('cDoc')}</div><div class="c-docs">${c.doc.map(i=>{const d=D[i];return `<button class="c-doc" data-doc="${i}"><img src="img/${d[3]}.jpg?v=1215" alt=""><span><b>${d[0]}</b><small>${L==='en'?SP[d[1]]:d[1]} · ${t('cProf')}</small></span></button>`}).join('')}</div><div class="c-h">${t('cDx')}</div><ul class="c-dx">${c.dx.map(x=>`<li>${x[L]}</li>`).join('')}</ul><div class="c-h">${t('cSv')}</div><ul class="c-sv">${c.sv.map(k=>{const x=S.find(y=>y[0]===k);return `<li>${L==='en'?x[3]:x[1]}</li>`}).join('')}</ul>`}
  h+=`<a class="btn btn-wa" style="width:100%;margin-top:16px" target="_blank" rel="noopener" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t('cMsg')+c.n+'.')}">${t('cWa')}</a>`;
  document.getElementById('c-body').innerHTML=h}
