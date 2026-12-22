@@ -112,6 +112,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdro
 section.blk{padding:40px 0}
 .alt{background:#f2fafb}
 .bgph{position:relative;isolation:isolate;overflow:hidden}.bgph::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--ph) center/cover no-repeat;opacity:.16;pointer-events:none}
+.bg-join{background:linear-gradient(#fff 0%,#f2fafb 55%)}.bg-join>section{background:transparent}
 .bgph-r{--ph:url(img/gedung-1600.webp)}.bgph-r::before{-webkit-mask-image:linear-gradient(to left,#000 0%,rgba(0,0,0,.55) 45%,transparent 85%);mask-image:linear-gradient(to left,#000 0%,rgba(0,0,0,.55) 45%,transparent 85%)}
 .bgph-l{--ph:url(img/operasi-1-1600.webp)}.bgph-l::before{-webkit-mask-image:linear-gradient(to right,#000 0%,rgba(0,0,0,.55) 40%,transparent 80%);mask-image:linear-gradient(to right,#000 0%,rgba(0,0,0,.55) 40%,transparent 80%)}
 @media(max-width:700px){.bgph-r{--ph:url(img/gedung-1000.webp)}.bgph-l{--ph:url(img/operasi-1-1000.webp)}.bgph::before{opacity:.13}}
@@ -252,6 +253,7 @@ dialog.pop[open]{display:flex;flex-direction:column;overflow:hidden}
   <div class="team-cap" data-t="teamCap">Tim dokter spesialis mata RS Mata Mencirim 77</div>
 </section>
 
+<div class="bgph bgph-r bg-join">
 <section class="menu-sec">
   <div class="wrap">
     <div class="tiles">
@@ -265,12 +267,13 @@ dialog.pop[open]{display:flex;flex-direction:column;overflow:hidden}
   </div>
 </section>
 
-<section class="blk alt bgph bgph-r" id="centre">
+<section class="blk" id="centre">
   <div class="wrap">
     <div class="sec-head"><h2 data-t="cTitle">Pusat layanan unggulan</h2></div>
     <div class="ctiles" id="ctiles"></div>
   </div>
 </section>
+</div>
 
 <section class="blk" id="promo">
   <div class="wrap">
