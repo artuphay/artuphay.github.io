@@ -113,9 +113,9 @@ section.blk{padding:40px 0}
 .alt{background:#f2fafb}
 .bgph{position:relative;isolation:isolate;overflow:hidden}.bgph::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--ph) center/cover no-repeat;opacity:.16;pointer-events:none}
 .bg-join{background:linear-gradient(#fff 0%,#f2fafb 55%)}.bg-join>section{background:transparent}
-.bgph-r{--ph:url(img/gedung-1600.webp)}.bgph-r::before{-webkit-mask-image:linear-gradient(to left,#000 0%,rgba(0,0,0,.55) 45%,transparent 85%);mask-image:linear-gradient(to left,#000 0%,rgba(0,0,0,.55) 45%,transparent 85%)}
+.bgph-r{--ph:url(img/gedung-1600.webp)}.bgph-p{--ph:url(img/operasi-2-1600.webp);background:#fff}.bgph-r::before{-webkit-mask-image:linear-gradient(to left,#000 0%,rgba(0,0,0,.55) 45%,transparent 85%);mask-image:linear-gradient(to left,#000 0%,rgba(0,0,0,.55) 45%,transparent 85%)}
 .bgph-l{--ph:url(img/operasi-1-1600.webp)}.bgph-l::before{-webkit-mask-image:linear-gradient(to right,#000 0%,rgba(0,0,0,.55) 40%,transparent 80%);mask-image:linear-gradient(to right,#000 0%,rgba(0,0,0,.55) 40%,transparent 80%)}
-@media(max-width:700px){.bgph-r{--ph:url(img/gedung-1000.webp)}.bgph-l{--ph:url(img/operasi-1-1000.webp)}.bgph::before{opacity:.13}}
+@media(max-width:700px){.bgph-r{--ph:url(img/gedung-1000.webp)}.bgph-l{--ph:url(img/operasi-1-1000.webp)}.bgph-p{--ph:url(img/operasi-2-1000.webp)}.bgph::before{opacity:.13}}
 .sec-head{text-align:center;max-width:620px;margin:0 auto 22px}.sec-head p{color:var(--mute)}
 .vclips{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}.vclip{margin:0;flex:0 1 320px;text-align:center}.vclip iframe,.vclip video{width:100%;height:auto;aspect-ratio:9/16;border:0;border-radius:20px;background:#000;display:block;box-shadow:0 18px 40px rgba(0,40,55,.2)}.vclip video{width:100%;height:auto;aspect-ratio:9/16;border-radius:20px;background:#000;display:block;box-shadow:0 18px 40px rgba(0,40,55,.2)}.vclip figcaption{margin-top:12px;font-weight:600;color:var(--navy)}
 .video{position:relative;aspect-ratio:16/9;max-width:820px;margin:0 auto;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,var(--navy2),var(--teal));display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
@@ -275,7 +275,7 @@ dialog.pop[open]{display:flex;flex-direction:column;overflow:hidden}
 </section>
 </div>
 
-<section class="blk" id="promo">
+<section class="blk bgph bgph-r bgph-p" id="promo">
   <div class="wrap">
     <div class="sec-head"><h2 data-t="prTitle">Promo berlangsung</h2></div>
     <div class="promos" id="promos"></div>
